@@ -54,10 +54,10 @@ CollLoader.iter_documents(source, id_)
 DocIterator.iter_documents(source, id_)
 ```
 Iterate over `Document` objects.
-Where possible, loading is performed lazily (see the _lazy loading_ format property).
+Where possible, loading is performed lazily (see the _lazy loading_ [format property](Formats#format-properties)).
 
 As for the top-level functions, the parameter _`source`_ can be a path (i.e. a `str` or a path-like object) or a readable file-like object.
-If it is an open file, its type (text or binary) must match the expectation of the respective format (cf. the _stream type_ format property).
+If it is an open file, its type (text or binary) must match the expectation of the respective format (cf. the _stream type_ [format property](Formats#format-properties)).
 
 The _`mode`_ parameter of the top-level functions is not part of the loader interface.
 Rather, it is a proxy for the choice of the loader method (e.g. `mode="native"` corresponds to the `load_one` method).
@@ -81,13 +81,13 @@ Formatter.write(content, stream)
 Formatter.dump(content, stream)  # alias
 ```
 Write the `Document` or `Collection` object _`content`_ to a writable file-like object _`stream`_.
-The stream type (text or binary) must match the expectation of the format (cf. the _stream type_ format property).
+The stream type (text or binary) must match the expectation of the format (cf. the _stream type_ [format property](Formats#format-properties)).
 
 ```py
 Formatter.dumps(content)
 ```
 Serialise the `Document` or `Collection` object _`content`_ to a `str` or `bytes` object.
-The type of the return value depends on the format (cf. the _stream type_ format property).
+The type of the return value depends on the format (cf. the _stream type_ [format property](Formats#format-properties)).
 
 All formatters accept both `Document` and `Collection` objects.
 However, not all formats are equally well suited to represent both levels.
