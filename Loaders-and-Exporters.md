@@ -13,7 +13,7 @@ is equivalent to:
 >>> doc = loader.load_one(source)
 ```
 
-For many use cases, the top-level functions `bconv.load[s]`, `bconv.fetch[s]` and `bconv.dump[s]` are more convenient.
+For many use cases, the top-level functions `bconv.load[s]`, `bconv.fetch` and `bconv.dump[s]` are more convenient.
 In some contexts, a reusable loader or exporter can be more succinct, as it encapsulates the options:
 ```py
 loader = bconv.LOADERS['bioc_xml'](byte_offsets=False)
@@ -73,7 +73,7 @@ Formatter.export(content, dest='.')
 ```
 Write the `Document` or `Collection` object _`content`_ to disk.
 The destination _`dest`_ is specified as a path (type `str` or path-like).
-If _`dest`_ points to an existing directory, a file name is constructed based on `content.id` or (if it is None/empty) `content.filename`.
+If _`dest`_ points to an existing directory, a file name is constructed based on `content.id` or (if it is `None`/empty) `content.filename`.
 Otherwise _`dest`_ is interpreted as the complete path.
 
 ```py

@@ -25,15 +25,15 @@ A collection of tools and other resources is available on [sourceforge][3].
   Text content is defined either at the passage or the sentence level.
   Annotations are anchored at the same level as the text.
   When parsing a BioC collection with passage-level text, `bconv` performs sentence splitting and distributes any annotations to the corresponding sentences.
-  During serialisation, the `sentence_level` parameter controls whether text and annotations are embedded at the passage or sentence level in the output.
+  During serialisation, the `sentence_level` option controls whether text and annotations are embedded at the passage or sentence level in the output.
 - **Metadata:** BioC defines three metadat fields at the top level (collection): *source*, *date*, and *key*.
   Additionally, arbitrary key-value pairs can be stored in `infons` elements at all levels of document structuring as well as annotations.
   All metadata are captured in `bconv`'s representation and can be serialised back to BioC.
-  The `metadata` parameter allows adding or overriding collection-level metadata.
+  The `metadata` option allows adding or overriding collection-level metadata.
 - **Offsets:** Character offsets in Bioc are calculated by *counting bytes of the UTF-8-encoded text*.
   Since this is incovenient for working with (Unicode) strings in Python and also incompatible with offset computation in other formats, `bconv` recalculates all offsets as *codepoint offsets* during parsing.
   For serialisation to BioC, the offsets are converted back to the byte level.
-  This recalculation can be disabled with the `byte_offsets` parameter for both parsing and serialisation, which is useful eg. for processing files that violate the specs in this respect.
+  This recalculation can be disabled with the `byte_offsets` option for both parsing and serialisation, which is useful eg. for processing files that violate the specs in this respect.
   Note that parsing a BioC file with the wrong `byte_offsets` value is likely to fail or cause inconsistencies.
 - **Discontinuous spans:** Currently, `bconv` does not fully support discontinuous annotations.
   Annotations with multiple spans will be broken up into multiple single-span annotations during parsing.
@@ -45,6 +45,7 @@ A collection of tools and other resources is available on [sourceforge][3].
 
 ### `BioCXMLLoader`
 
+#### Properties
 | fmt                  | `bioc_xml` |
 | :------------------- | :--------- |
 | native type          | Collection |
@@ -53,7 +54,7 @@ A collection of tools and other resources is available on [sourceforge][3].
 | supports annotations | yes        |
 | stream type          | binary     |
 
-#### Parameters
+#### Options
 | name           | type | default | purpose |
 | -------------- | ---- | ------- | ------- |
 | byte_offsets   | bool | `True`  | recalculate offsets from bytes to codepoints |
@@ -61,6 +62,7 @@ A collection of tools and other resources is available on [sourceforge][3].
 
 ### `BioCJSONLoader`
 
+#### Properties
 | fmt                  | `bioc_json` |
 | :------------------- | :--------- |
 | native type          | Collection |
@@ -69,7 +71,7 @@ A collection of tools and other resources is available on [sourceforge][3].
 | supports annotations | yes        |
 | stream type          | text       |
 
-#### Parameters
+#### Options
 | name           | type | default | purpose |
 | -------------- | ---- | ------- | ------- |
 | byte_offsets   | bool | `True`  | recalculate offsets from bytes to codepoints |
@@ -80,13 +82,14 @@ A collection of tools and other resources is available on [sourceforge][3].
 
 ### `BioCXMLFormatter`
 
+#### Properties
 | fmt                  | `bioc_xml` |
 | :------------------- | :--------- |
 | supports text        | yes        |
 | supports annotations | yes        |
 | stream type          | binary     |
 
-#### Parameters
+#### Options
 | name           | type | default | purpose |
 | -------------- | ---- | ------- | ------- |
 | byte_offsets   | bool | `True`  | recalculate offsets from codepoints to bytes |
@@ -96,13 +99,14 @@ A collection of tools and other resources is available on [sourceforge][3].
 
 ### `BioCJSONFormatter`
 
+#### Properties
 | fmt                  | `bioc_json` |
 | :------------------- | :--------- |
 | supports text        | yes        |
 | supports annotations | yes        |
 | stream type          | text       |
 
-#### Parameters
+#### Options
 | name           | type | default | purpose |
 | -------------- | ---- | ------- | ------- |
 | byte_offsets   | bool | `True`  | recalculate offsets from codepoints to bytes |
