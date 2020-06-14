@@ -2,7 +2,7 @@
 
 ## Format-specific Options
 Most input and output formats accept some options to control details of parsing and serialisation.
-The options are given as keyword arguments to the top-level functions (`bconv.load`/`dump` etc.) or passed directly to the [loader/exporter constructor](Loaders-Exporters).
+The options are given as keyword arguments to the top-level functions (`bconv.load`/`dump` etc.) or passed directly to the [loader/exporter constructor](Loaders-and-Exporters).
 The available options are described in the individual format documentation:
 
 - [BioC](BioC)
