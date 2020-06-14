@@ -10,4 +10,6 @@ documentation of bconv.load/fetch/dump
 
 link to description of document model
 
-link to the [formats description](Formats)
+link to the [formats options](Formats)
+
+link to the [loader and exporter classes](Loaders-Exporters)
