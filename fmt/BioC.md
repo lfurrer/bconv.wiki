@@ -47,10 +47,10 @@ A collection of tools and other resources is available on [sourceforge][3].
 
 | fmt                  | `bioc_xml` |
 | :------------------- | :--------- |
-| return type          | Collection |
+| native type          | Collection |
+| lazy loading         | yes        |
 | supports text        | yes        |
 | supports annotations | yes        |
-| lazy loading         | yes        |
 | stream type          | binary     |
 
 #### Parameters
@@ -63,10 +63,10 @@ A collection of tools and other resources is available on [sourceforge][3].
 
 | fmt                  | `bioc_json` |
 | :------------------- | :--------- |
-| return type          | Collection |
+| native type          | Collection |
+| lazy loading         | no         |
 | supports text        | yes        |
 | supports annotations | yes        |
-| lazy loading         | no         |
 | stream type          | text       |
 
 #### Parameters
