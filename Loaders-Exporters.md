@@ -30,29 +30,29 @@ for path in Path('test').glob('*.xml'):
 All concrete loader and fetcher types extend one of the three base classes `DocLoader`, `CollLoader` and `DocIterator`.
 As a common interface, all loaders have a `load_one` method:
 
-<pre>
-DocLoader.<b>load_one</b>(<i>source, id_</i>)
-</pre>
+```py
+DocLoader.load_one(source, id_)
+```
 Load one file into a `Document` object.
-<pre>
-CollLoader.<b>load_one</b>(<i>source, id_</i>)
-DocIterator.<b>load_one</b>(<i>source, id_</i>)
-</pre>
+```py
+CollLoader.load_one(source, id_)
+DocIterator.load_one(source, id_)
+```
 Load one file into a `Collection` object.
 
 Additionally, the following methods are available:
-<pre>
-DocLoader.<b>document</b>(<i>source, id_</i>)
-</pre>
+```py
+DocLoader.document(source, id_)
+```
 Load one file into a `Document` object.
-<pre>
-CollLoader.<b>collection</b>(<i>source, id_</i>)
-</pre>
+```py
+CollLoader.collection(source, id_)
+```
 Load one file into a `Collection` object.
-<pre>
-CollLoader.<b>iter_documents</b>(<i>source, id_</i>)
-DocIterator.<b>iter_documents</b>(<i>source, id_</i>)
-</pre>
+```py
+CollLoader.iter_documents(source, id_)
+DocIterator.iter_documents(source, id_)
+```
 Iterate over `Document` objects.
 Where possible, loading is performed lazily (see the _lazy loading_ format property).
 
@@ -68,24 +68,24 @@ Rather, it is a proxy for the choice of the loader method (e.g. `mode="native"` 
 All concrete exporter types extend `Formatter`.
 There are three public methods:
 
-<pre>
-Formatter.<b>export</b>(<i>self, content, dest='.'</i>)
-</pre>
+```py
+Formatter.export(content, dest='.')
+```
 Write the `Document` or `Collection` object _`content`_ to disk.
 The destination _`dest`_ is specified as a path (type `str` or path-like).
 If _`dest`_ points to an existing directory, a file name is constructed based on `content.id` or (if it is None/empty) `content.filename`.
 Otherwise _`dest`_ is interpreted as the complete path.
 
-<pre>
-Formatter.<b>write</b>(<i>self, content, stream</i>)
-Formatter.<b>dump</b>(<i>self, content, stream</i>)  # alias
-</pre>
+```py
+Formatter.write(content, stream)
+Formatter.dump(content, stream)  # alias
+```
 Write the `Document` or `Collection` object _`content`_ to a writable file-like object _`stream`_.
 The stream type (text or binary) must match the expectation of the format (cf. the _stream type_ format property).
 
-<pre>
-Formatter.<b>dumps</b>(<i>self, content</i>)
-</pre>
+```py
+Formatter.dumps(content)
+```
 Serialise the `Document` or `Collection` object _`content`_ to a `str` or `bytes` object.
 The type of the return value depends on the format (cf. the _stream type_ format property).
 
