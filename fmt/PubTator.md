@@ -1,0 +1,102 @@
+# PubTator
+
+PubTator is an NCBI-hosted online tool for manual annotation which comes with its own format.
+
+The PubTator format is a compact, plain-text-based format for text and text-bound annotations.
+A limited amount of metadata and text structure is supported (document ID, title/abstract).
+
+An unofficial variant (here called *FBK*) of the format exists, which uses different fields in the annotations.
+
+
+## Sources
+
+The PubTator format is briefly described and illustrated on the [PubTator tutorial page][1].
+
+[1]: https://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/PubTator/tutorial/index.html#ExportannotationinPubTator
+
+An authoritative source for the FBK variant of the format has yet to be found.
+
+
+## Notes
+
+- **Text structure:** PubTator was designed for abstracts, which consist of a title and an abstract body only.
+  In `bconv`'s implementation, longer documents can be serialised (and also parsed), but this is not recommended.
+  PubTator supports collections by separating documents with a blank line.
+- **Metadata:** PubTator supports a document ID and a single-letter symbol indicating section type ("t" and "a" for "title" and "abstract", respectively).
+- **Entity annotations:** The official PubTator format uses the following six fields for representing entity annotations:
+  `docid`, `start_offset`, `end_offset`, `mention`, `type`, `cui`.
+  The values for `type` and `cui` are taken from the `Entity.info` attribute.
+  The default keys for lookup in `Entity.info` are `"type"` and `"cui"`, but this can be changed with the `info` option.  
+  In the **FBK variant**, the entity fields are:
+  `docid`, `id`, `type`, `start_offset`, `end_offset`, `mention`.
+  Besides re-ordering the fields, the FBK variant does not include a concept identifier, but instead includes a mention ID (typically prefixed with "T").
+  The value of the `type` field is looked up in `Entity.info` with the default key `"type"`, or whatever is specified through the `info` option.
+- **Whitespace:** When serialising, line-break characters in the text are replaced with an equal amount of space characters.
+  Whitespace at the end of a section is removed, if present, and a single line-break character is added.
+  During parsing, all whitespace at the end of a section (including the line break required by the format) is regarded as part of the document text.
+- **Offsets:** Character offsets are calculated in Unicode codepoints.
+  During serialisation, if section-final whitespace is removed or added, the offsets are adjusted accordingly, such that they correspond to the accompanying text.
+- **Discontinuous spans:** PubTator supports only contiguous spans.
+
+
+## Loaders
+
+### `PubTatorLoader`
+
+#### Properties
+| fmt                  | `pubtator` |
+| :------------------- | :--------- |
+| native type          | Collection |
+| lazy loading         | yes        |
+| supports text        | yes        |
+| supports annotations | yes        |
+| stream type          | text       |
+
+#### Options
+None.
+
+### `PubTatorFBKLoader`
+
+#### Properties
+| fmt                  | `pubtator_fbk` |
+| :------------------- | :--------- |
+| native type          | Collection |
+| lazy loading         | yes        |
+| supports text        | yes        |
+| supports annotations | yes        |
+| stream type          | text       |
+
+#### Options
+None.
+
+
+## Exporters
+
+### `PubTatorFormatter`
+
+#### Properties
+| fmt                  | `pubtator` |
+| :------------------- | :--------- |
+| supports text        | yes        |
+| supports annotations | yes        |
+| stream type          | text       |
+
+#### Options
+| name  | type            | default | purpose |
+| ----- | --------------- | ------- | ------- |
+| info  | Tuple[str, str] | `('type', 'cui')` | keys in `Entity.info` for the `type` and `cui` fields |
+
+
+### `PubTatorFBKFormatter`
+
+#### Properties
+| fmt                  | `pubtator_fbk` |
+| :------------------- | :--------- |
+| supports text        | yes        |
+| supports annotations | yes        |
+| stream type          | text       |
+
+#### Options
+| name  | type | default  | purpose |
+| ----- | ---- | -------- | ------- |
+| info  | str  | `'type'` | key in `Entity.info` for the `type` field |
