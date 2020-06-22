@@ -11,8 +11,10 @@ An unofficial variant (here called *FBK*) of the format exists, which uses diffe
 ## Sources
 
 The PubTator format is briefly described and illustrated on the [PubTator tutorial page][1].
+Note: an enhanced version of the PubTator tool, [PubTator Central][2], also supports full-text documents, but only exports them to [BioC](BioC).
 
 [1]: https://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/PubTator/tutorial/index.html#ExportannotationinPubTator
+[2]: https://www.ncbi.nlm.nih.gov/research/pubtator/
 
 An authoritative source for the FBK variant of the format has yet to be found.
 
@@ -20,22 +22,22 @@ An authoritative source for the FBK variant of the format has yet to be found.
 ## Notes
 
 - **Text structure:** PubTator was designed for abstracts, which consist of a title and an abstract body only.
-  In `bconv`'s implementation, longer documents can be serialised (and also parsed), but this is not recommended.
+  In `bconv`'s implementation, longer documents can be serialised (and also parsed), but this is not recommended, as it is an unofficial extension of the format.
   PubTator supports collections by separating documents with a blank line.
 - **Metadata:** PubTator supports a document ID and a single-letter symbol indicating section type ("t" and "a" for "title" and "abstract", respectively).
-- **Entity annotations:** The official PubTator format uses the following six fields for representing entity annotations:
+- **Entity annotations:** The official PubTator format uses the following six fields for representing entity annotations (the last one is optional):
   `docid`, `start_offset`, `end_offset`, `mention`, `type`, `cui`.
-  The values for `type` and `cui` are taken from the `Entity.info` attribute.
+  The values for `type` and `cui` correspond to entries in the `Entity.info` attribute.
   The default keys for lookup in `Entity.info` are `"type"` and `"cui"`, but this can be changed with the `info` option.  
   In the **FBK variant**, the entity fields are:
   `docid`, `id`, `type`, `start_offset`, `end_offset`, `mention`.
   Besides re-ordering the fields, the FBK variant does not include a concept identifier, but instead includes a mention ID (typically prefixed with "T").
-  The value of the `type` field is looked up in `Entity.info` with the default key `"type"`, or whatever is specified through the `info` option.
+  The value of the `type` field corresponds to an entry in `Entity.info` with the default key `"type"`, or whatever is specified through the `info` option.
 - **Whitespace:** When serialising, line-break characters in the text are replaced with an equal amount of space characters.
   Whitespace at the end of a section is removed, if present, and a single line-break character is added.
   During parsing, all whitespace at the end of a section (including the line break required by the format) is regarded as part of the document text.
 - **Offsets:** Character offsets are calculated in Unicode codepoints.
-  During serialisation, if section-final whitespace is removed or added, the offsets are adjusted accordingly, such that they correspond to the accompanying text.
+  During serialisation, if section-final whitespace is removed or added, the offsets are adjusted accordingly, such that they correspond to the accompanying text (but not necessarily to their original value in a different input format).
 - **Discontinuous spans:** PubTator supports only contiguous spans.
 
 
@@ -53,7 +55,10 @@ An authoritative source for the FBK variant of the format has yet to be found.
 | stream type          | text       |
 
 #### Options
-None.
+| name  | type            | default | purpose |
+| ----- | --------------- | ------- | ------- |
+| info  | Tuple[str, str] | `('type', 'cui')` | keys in `Entity.info` for the `type` and `cui` fields |
+
 
 ### `PubTatorFBKLoader`
 
@@ -67,7 +72,10 @@ None.
 | stream type          | text       |
 
 #### Options
-None.
+| name  | type | default  | purpose |
+| ----- | ---- | -------- | ------- |
+| info  | str  | `'type'` | key in `Entity.info` for the `type` field |
+
 
 
 ## Exporters
