@@ -6,6 +6,7 @@ The options are given as keyword arguments to the top-level functions (`bconv.lo
 The available options are described in the individual format documentation:
 
 - [BioC](BioC) (`bioc_xml`, `bioc_json`)
+- [CoNLL](CoNLL) (`conll`)
 - [PubTator](PubTator) (`pubtator`, `pubtator_fbk`)
 
 For every format, there is a table of parameters, listing their name, type, default value and purpose.
