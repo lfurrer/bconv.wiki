@@ -21,7 +21,7 @@ A collection of tools and other resources is available on [sourceforge][3].
 
 ## Notes
 
-- **Text structure:** BioC has three mandatory levels of structuring: *collection*, *document*, and *passage* (section), and an optional *sentence* level.
+- **Document structure:** BioC has three mandatory levels of structuring: *collection*, *document*, and *passage* (section), and an optional *sentence* level.
   Text content is defined either at the passage or the sentence level.
   Annotations are anchored at the same level as the text.
   When parsing a BioC collection with passage-level text, `bconv` performs sentence splitting and distributes any annotations to the corresponding sentences.

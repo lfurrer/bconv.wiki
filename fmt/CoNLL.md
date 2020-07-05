@@ -22,7 +22,7 @@ The [CoNLL website][1] contains [links to past shared tasks][2], many of which d
 
 ## Notes
 
-- **Text structure:** The CoNLL format can represent sentence and (optionally) document boundaries.
+- **Document structure:** The CoNLL format can represent sentence and (optionally) document boundaries.
   Sentences are separated by a blank line, and the beginning of a document is marked with a line starting with `# doc_id =`.
   The format does not have a way to mark section boundaries.
   When loading, `bconv` interprets the first sentence of a document as its title and puts all remaining sentences into a single "body" section.

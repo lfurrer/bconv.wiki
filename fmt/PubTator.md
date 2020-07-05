@@ -21,7 +21,7 @@ An authoritative source for the FBK variant of the format has yet to be found.
 
 ## Notes
 
-- **Text structure:** PubTator was designed for abstracts, which consist of a title and an abstract body only.
+- **Document structure:** PubTator was designed for abstracts, which consist of a title and an abstract body only.
   In `bconv`'s implementation, longer documents can be serialised (and also parsed), but this is not recommended, as it is an unofficial extension of the format.
   PubTator supports collections by separating documents with a blank line.
 - **Metadata:** PubTator supports a document ID and a single-letter symbol indicating section type ("t" and "a" for "title" and "abstract", respectively).
