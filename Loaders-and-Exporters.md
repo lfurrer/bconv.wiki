@@ -33,28 +33,28 @@ As a common interface, all loaders have a `load_one` method:
 ```py
 DocLoader.load_one(source, id_)
 ```
-Load one file into a `Document` object.
+> Load one file into a `Document` object.
 ```py
 CollLoader.load_one(source, id_)
 DocIterator.load_one(source, id_)
 ```
-Load one file into a `Collection` object.
+> Load one file into a `Collection` object.
 
 Additionally, the following methods are available:
 ```py
 DocLoader.document(source, id_)
 ```
-Load one file into a `Document` object.
+> Load one file into a `Document` object.
 ```py
 CollLoader.collection(source, id_)
 ```
-Load one file into a `Collection` object.
+> Load one file into a `Collection` object.
 ```py
 CollLoader.iter_documents(source, id_)
 DocIterator.iter_documents(source, id_)
 ```
-Iterate over `Document` objects.
-Where possible, loading is performed lazily (see the _lazy loading_ [format property](Formats#format-properties)).
+> Iterate over `Document` objects.
+> Where possible, loading is performed lazily (see the _lazy loading_ [format property](Formats#format-properties)).
 
 As for the top-level functions, the parameter _`source`_ can be a path (i.e. a `str` or a path-like object) or a readable file-like object.
 If it is an open file, its type (text or binary) must match the expectation of the respective format (cf. the _stream type_ [format property](Formats#format-properties)).
@@ -71,23 +71,23 @@ There are three public methods:
 ```py
 Formatter.export(content, dest='.')
 ```
-Write the `Document` or `Collection` object _`content`_ to disk.
-The destination _`dest`_ is specified as a path (type `str` or path-like).
-If _`dest`_ points to an existing directory, a file name is constructed based on `content.id` or (if it is `None`/empty) `content.filename`.
-Otherwise _`dest`_ is interpreted as the complete path.
+> Write the `Document` or `Collection` object _`content`_ to disk.
+> The destination _`dest`_ is specified as a path (type `str` or path-like).
+> If _`dest`_ points to an existing directory, a file name is constructed based on `content.id` or (if it is `None`/empty) `content.filename`.
+> Otherwise _`dest`_ is interpreted as the complete path.
 
 ```py
 Formatter.write(content, stream)
 Formatter.dump(content, stream)  # alias
 ```
-Write the `Document` or `Collection` object _`content`_ to a writable file-like object _`stream`_.
-The stream type (text or binary) must match the expectation of the format (cf. the _stream type_ [format property](Formats#format-properties)).
+> Write the `Document` or `Collection` object _`content`_ to a writable file-like object _`stream`_.
+> The stream type (text or binary) must match the expectation of the format (cf. the _stream type_ [format property](Formats#format-properties)).
 
 ```py
 Formatter.dumps(content)
 ```
-Serialise the `Document` or `Collection` object _`content`_ to a `str` or `bytes` object.
-The type of the return value depends on the format (cf. the _stream type_ [format property](Formats#format-properties)).
+> Serialise the `Document` or `Collection` object _`content`_ to a `str` or `bytes` object.
+> The type of the return value depends on the format (cf. the _stream type_ [format property](Formats#format-properties)).
 
 All formatters accept both `Document` and `Collection` objects.
 However, not all formats are equally well suited to represent both levels.
