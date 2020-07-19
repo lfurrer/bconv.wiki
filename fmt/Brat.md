@@ -1,0 +1,59 @@
+# Brat and BioNLP
+
+Brat is browser-based tool for creating and viewing annotations over plain-text documents.
+It uses a stand-off representation for the annotations [1], which is a mixture of tab- and space-separated values, and which extends a format introduced at a BioNLP shared task [2].
+
+`bconv` supports two variants: `brat` (tailored to the restrictions of the annotation tool) and the simpler `bionlp` version.
+Both variants support an `att` parameter which refers to the annotation attribute of the "type" slot in a T line.
+It defines a key in `Entity.info` and defaults to `"type"`.
+
+
+## Sources
+
+[1]: http://brat.nlplab.org/standoff.html
+[2]: http://2011.bionlp-st.org/home/file-formats
+
+
+## Notes
+
+- **Document structure:** The stand-off annotations point to a [plain-text](TXT) document by means of character offsets only.
+  Plain text supports almost no document structuring, in particular no document boundaries.
+- **Metadata:** No metadata are supported (a future version of `bconv` might use brat's note annotations for encoding metadata).
+- **Entity annotations:** Only text-bound and (multi-valued) attribute annotations (no normalisation and no relation annotations yet).
+  With the `brat` format, co-located annotations are collapsed, such that only one T line is written.
+  With the `bionlp` format, multiple T lines are written for co-located annotations.
+- **Offsets:** Offsets are counted in terms of Unicode codepoints, starting at the beginning of the document.
+- **Discontinuous spans:** Not supported by `bconv` yet.
+
+
+## Exporters
+
+### `BratFormatter`
+
+#### Properties
+| fmt                  | `brat` |
+| :------------------- | :----- |
+| supports text        | no     |
+| supports annotations | yes    |
+| stream type          | text   |
+
+#### Options
+| name  | type          | default  | purpose |
+| ----- | ------------- | -------- | ------- |
+| att   | str           | `"type"` | `Entity.info` key of the attribute value (used in the "type" slot of a T line) |
+| extra | Sequence[str] | `()`     | `Entity.info` keys for additional attributes (used in a separate A line) |
+
+
+### `BioNLPFormatter`
+
+#### Properties
+| fmt                  | `bionlp` |
+| :------------------- | :------- |
+| supports text        | no       |
+| supports annotations | yes      |
+| stream type          | text     |
+
+#### Options
+| name  | type | default  | purpose |
+| ----- | ---- | -------- | ------- |
+| att   | str  | `"type"` | `Entity.info` key of the attribute value (used in the "type" slot of a T line) |

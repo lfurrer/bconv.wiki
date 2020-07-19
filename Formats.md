@@ -8,6 +8,7 @@ The available options are described in the individual format documentation:
 - [BioC](BioC) (`bioc_xml`, `bioc_json`)
 - [CoNLL](CoNLL) (`conll`)
 - [PubTator](PubTator) (`pubtator`, `pubtator_fbk`)
+- [Brat](Brat) (`brat`, `bionlp`)
 - [Plain text](TXT) (`txt`, `txt.json`)
 
 For every format, there is a table of parameters, listing their name, type, default value and purpose.
