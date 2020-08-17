@@ -10,6 +10,8 @@ It defines a key in `Entity.info` and defaults to `"type"`.
 
 ## Sources
 
+The Brat flavor of the stand-off format is documented [here][1].
+
 [1]: http://brat.nlplab.org/standoff.html
 [2]: http://2011.bionlp-st.org/home/file-formats
 
