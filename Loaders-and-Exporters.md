@@ -56,7 +56,7 @@ DocIterator.iter_documents(source, id_)
 > Iterate over `Document` objects.
 > Where possible, loading is performed lazily (see the _lazy loading_ [format property](Formats#format-properties)).
 
-As for the top-level functions, the parameter _`source`_ can be a path (i.e. a `str` or a path-like object) or a readable file-like object.
+Like for the top-level functions, the parameter _`source`_ can be a path (i.e. a `str` or a path-like object) or a readable file-like object.
 If it is an open file, its type (text or binary) must match the expectation of the respective format (cf. the _stream type_ [format property](Formats#format-properties)).
 
 The _`mode`_ parameter of the top-level functions is not part of the loader interface.
