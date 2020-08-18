@@ -72,7 +72,7 @@ bconv.fetch(query, fmt, mode='native', id_=None, **options)
 The functions `bconv.dump` and `bconv.dumps` serialise a loaded document or collection to disk or memory.
 
 ```py
-dump(content, dest, fmt=None, **options)
+bconv.dump(content, dest, fmt=None, **options)
 ```
 > Serialise a document or collection to disk.
 > - _`content`_ is a `Document` or `Collection` object to be serialised (see the note below for limitations to the choice of the type).
@@ -85,7 +85,7 @@ dump(content, dest, fmt=None, **options)
 > - Any [format-specific _`options`_](Formats) can be passed as keyword arguments.
 
 ```py
-dumps(content, fmt, **options)
+bconv.dumps(content, fmt, **options)
 ```
 > Return the serialisation of a document or collection as a `str` or `bytes` object.
 >
