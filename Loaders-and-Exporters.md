@@ -18,11 +18,11 @@ In some contexts, a reusable loader or exporter can be more succinct, as it enca
 ```py
 loader = bconv.LOADERS['bioc_xml'](byte_offsets=False)
 for path in Path('train').glob('*.xml'):
-	for doc in loader.iter_documents(path):
-		# process the training documents
+    for doc in loader.iter_documents(path):
+        # process the training documents
 for path in Path('test').glob('*.xml'):
-	coll = loader.collection(path, id_=path.stem)
-	# process the test collections
+    coll = loader.collection(path, id_=path.stem)
+    # process the test collections
 ```
 
 ## Loaders/Fetchers
