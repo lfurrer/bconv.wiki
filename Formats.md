@@ -10,6 +10,7 @@ The available options are described in the individual format documentation:
 - [PubTator](PubTator) (`pubtator`, `pubtator_fbk`)
 - [Brat](Brat) (`brat`, `bionlp`)
 - [Plain text](TXT) (`txt`, `txt.json`)
+- [TSV](TSV) (`tsv`, `text_tsv`)
 - [PubMed](PubMed) (`pubmed`, `pmc`, `pxml`, `nxml`)
 
 For every format, there is a table of parameters, listing their name, type, default value and purpose.
