@@ -1,0 +1,67 @@
+# PubAnnotation
+
+[PubAnnotation][1] is a repository for publically hosting annotations over biomedical documents.
+The platform accepts submissions in a JSON format that contains both text and annotations.
+
+`bconv` provides two formatters:
+`pubanno_json` produces an individual JSON file for a single document.
+`pubanno_json.tgz` creates a compressed archive containing multiple JSON files for a document or collection.
+
+
+## Sources
+
+The PubAnnotation website has a [description of the basic annotation format][2] and the [instructions for representing more complex documents][3].
+
+[1]: http://www.pubannotation.org
+[2]: http://www.pubannotation.org/docs/annotation-format/
+[3]: http://www.pubannotation.org/docs/submit-annotation/
+
+
+## Notes
+
+- **Document structure:** The `pubanno_json` format is designed primarily for abstracts.
+  Full-text documents can be represented, but any document-internal structure is lost.
+  `bconv` also allows exporting collections with `pubanno_json`, but the resulting JSON (an array of document objects) is not accepted by PubAnnotations.
+  The `pubanno_json.tgz` format, however, supports multi-document collections and also preserves section boundaries.
+- **Metadata:** The format records the document ID with the key `sourceid`.
+  The `sourcedb` option allows specifying the resource that defines the document ID (eg. PubMed).
+  In the `pubanno_json.tgz` format, sections are preserved and enumerated, but their type is not stored.
+- **Entity annotations:** Annotations have an ID (counter), start/end offsets, and `obj` attribute, which is typically a concept identifier.
+- **Whitespace:** Whitespace is preserved.
+- **Offsets:** Entity offsets are calculated as Unicode codepoint units.
+- **Discontinuous spans:** Discontinuous spans can be represented in PubAnnotation JSON, but this is not supported by `bconv` yet.
+
+
+## Exporters
+
+### `PubAnnoJSONFormatter`
+
+#### Properties
+| fmt                  | `pubanno_json` |
+| :------------------- | :------------- |
+| supports text        | yes            |
+| supports annotations | yes            |
+| stream type          | text           |
+
+#### Options
+| name     | type           | default | purpose |
+| -------- | -------------- | ------- | ------- |
+| obj      | str            | `'cui'` | key in `Entity.info` for the `obj` field |
+| sourcedb | str            | `None`  | source of the article text |
+| **meta   | Dict[str, Any] | `{}`    | additional key-value pairs directly copied into the output JSON |
+
+
+### `PubAnnoTGZFormatter`
+
+#### Properties
+| fmt                  | `pubanno_json.tgz` |
+| :------------------- | :----------------- |
+| supports text        | yes                |
+| supports annotations | yes                |
+| stream type          | binary             |
+
+| name     | type           | default | purpose |
+| -------- | -------------- | ------- | ------- |
+| obj      | str            | `'cui'` | key in `Entity.info` for the `obj` field |
+| sourcedb | str            | `None`  | source of the article text |
+| **meta   | Dict[str, Any] | `{}`    | additional key-value pairs directly copied into the output JSON |
