@@ -8,6 +8,18 @@ Both variants support an `att` parameter which refers to the annotation attribut
 It defines a key in `Entity.info` and defaults to `"type"`.
 
 
+## Example
+
+```
+T1	Chemical 0 9	Lidocaine
+T2	Disease 18 34	cardiac asystole
+T3	Chemical 90 99	lidocaine
+T4	Disease 142 152	depression
+T5	Disease 331 347	bradyarrhythmias
+T6	Chemical 409 418	lidocaine
+```
+
+
 ## Sources
 
 The Brat flavor of the stand-off format is documented [here][1].

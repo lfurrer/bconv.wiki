@@ -8,6 +8,19 @@ A limited amount of metadata and text structure is supported (document ID, title
 An unofficial variant (here called *FBK*) of the format exists, which uses different fields in the annotations.
 
 
+## Example
+
+```
+354896|t|Lidocaine-induced cardiac asystole.
+354896|a|Intravenous administration of a single 50-mg bolus of lidocaine in a 67-year-old man ...
+354896	0	9	Lidocaine	Chemical	D008012
+354896	18	34	cardiac asystole	Disease	D006323
+354896	90	99	lidocaine	Chemical	D008012
+```
+
+→ [Full example](https://github.com/lfurrer/bconv/blob/master/test/data/pubtator/BC5CDR-example.txt)
+
+
 ## Sources
 
 The PubTator format is briefly described and illustrated on the [PubTator tutorial page][1].

@@ -4,7 +4,7 @@ Tab-separated values (TSV) is a straight-forward tabular format for annotations.
 The data are organised into rows delimited by line breaks and fields sparated by tab characters.
 For each annotated entity, there is a separate row with information about its position in the document (section type, character offset) and metadata (entity type, identifier etc.).
 
-Besides the "tsv" format for annotations only, there is a "text_tsv" variant which includes the remaining text of the documents.
+Besides the `tsv` format for annotations only, there is a `text_tsv` variant which includes the remaining text of the documents.
 It features a row for every text token that is not part on an annotation, including positional information, but empty fields for the entity metadata.
 In case of overlapping entities and sub-word annotations, (parts of) tokens will be repeated.
 This is the main difference compared to the [CoNLL format](CoNLL), where the linearity of the input sequence is preserved, at the cost of annotations potentially being simplified.
@@ -14,6 +14,36 @@ The fields are as follows:
 doc_id section sent_id entity_id start end term
 ```
 Additional fields can be added by specifying keys for the entity metadata through the `fields` parameter.
+
+
+## Examples
+
+### `tsv` (entities only)
+
+```
+354896	Title	1	1	0	9	Lidocaine
+354896	Title	1	2	18	34	cardiac asystole
+354896	Abstract	2	3	90	99	lidocaine
+354896	Abstract	2	4	142	152	depression
+354896	Abstract	3	5	331	347	bradyarrhythmias
+354896	Abstract	3	6	409	418	lidocaine
+```
+
+### `text_tsv` (all tokens)
+
+```
+354896	Title	1	1	0	9	Lidocaine
+354896	Title	1		9	10	-
+354896	Title	1		10	17	induced
+354896	Title	1	2	18	34	cardiac asystole
+354896	Title	1		34	35	.
+354896	Abstract	2		36	47	Intravenous
+354896	Abstract	2		48	62	administration
+354896	Abstract	2		63	65	of
+...
+```
+
+→ [Full example](https://github.com/lfurrer/bconv/blob/master/test/data/text_tsv/BC5CDR-example.tsv)
 
 
 ## Sources

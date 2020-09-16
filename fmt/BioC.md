@@ -8,6 +8,85 @@ The choice of XML/JSON allows having the benefits of stand-off annotations (nest
 Most elements in BioC can be mapped 1:1 to `bconv`'s document model.
 
 
+## Examples
+
+### BioC XML
+
+```xml
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE collection SYSTEM "BioC.dtd">
+<collection>
+  <source>BC5CDR</source>
+  <date></date>
+  <key></key>
+<document>
+  <id>354896</id>
+  <passage>
+    <infon key="type">Title</infon>
+    <offset>0</offset>
+    <text>Lidocaine-induced cardiac asystole.
+</text>
+    <annotation id="2">
+      <infon key="type">Disease</infon>
+      <infon key="cui">D006323</infon>
+      <location offset="18" length="16"/>
+      <text>cardiac asystole</text>
+    </annotation>
+  </passage>
+</document>
+</collection>
+```
+
+→ [Full example](https://github.com/lfurrer/bconv/blob/master/test/data/bioc_xml/BC5CDR-example.xml)
+
+### BioC JSON
+
+```json
+{
+  "source": "BC5CDR",
+  "date": "",
+  "key": "",
+  "infons": {},
+  "documents": [
+    {
+      "id": "354896",
+      "infons": {},
+      "passages": [
+        {
+          "infons": {
+            "type": "Title"
+          },
+          "offset": 0,
+          "text": "Lidocaine-induced cardiac asystole.\n",
+          "sentences": [],
+          "annotations": [
+            {
+              "id": "2",
+              "infons": {
+                "type": "Disease",
+                "cui": "D006323"
+              },
+              "text": "cardiac asystole",
+              "locations": [
+                {
+                  "offset": 18,
+                  "length": 16
+                }
+              ]
+            }
+          ],
+          "relations": []
+        }
+      ],
+      "relations": []
+    }
+  ]
+}
+```
+
+→ [Full example](https://github.com/lfurrer/bconv/blob/master/test/data/bioc_json/BC5CDR-example.json)
+
+
 ## Sources
 
 BioC was originally designed as an XML format by [Comeau et al. (2013)][1].

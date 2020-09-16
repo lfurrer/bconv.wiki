@@ -11,6 +11,38 @@ Europe PMC restricts the length of the JSON-lines files to 10k lines (ie. 10k do
 For larger collections, multiple jsonl files can be combined in Zip archive, which can be directly achieved with the `europepmc.zip` format.
 
 
+## Example
+
+```json
+{
+  "provider": "bconv",
+  "src": "MED",
+  "id": "354896",
+  "anns": [
+    {
+      "position": "1.2",
+      "prefix": "Lidocaine-induced ",
+      "exact": "cardiac asystole",
+      "postfix": ".\nIntravenous admini",
+      "section": "Title",
+      "type": "Disease",
+      "tags": [
+        {
+          "name": "Asystole, cardiac",
+          "uri": "D006323"
+        }
+      ]
+    }
+  ]
+}
+```
+
+> Note: The above example is pretty-printed for readability.
+> However, in JSON-lines format, the entire document needs to be written on a single line.
+
+→ [Full example](https://github.com/lfurrer/bconv/blob/master/test/data/europepmc/BC5CDR-example.jsonl)
+
+
 ## Sources
 
 The official specification of the format is given in the *Data Format* section of the [instructions for submitting annotations][2] by Europe PMC.

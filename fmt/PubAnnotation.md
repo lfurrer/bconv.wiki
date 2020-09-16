@@ -8,6 +8,28 @@ The platform accepts submissions in a JSON format that contains both text and an
 `pubanno_json.tgz` creates a compressed archive containing multiple JSON files for a document or collection.
 
 
+## Example
+
+```json
+{
+  "sourceid": "354896",
+  "sourcedb": "PubMed",
+  "text": "Lidocaine-induced cardiac asystole.\n",
+  "denotations": [
+    {
+      "id": "T2",
+      "span": {
+        "begin": 18,
+        "end": 34
+      },
+      "obj": "D006323"
+    }
+  ]
+}
+```
+
+→ [Full example](https://github.com/lfurrer/bconv/blob/master/test/data/pubanno_json/BC5CDR-example.json)
+
 ## Sources
 
 The PubAnnotation website has a [description of the basic annotation format][2] and the [instructions for representing more complex documents][3].

@@ -12,6 +12,26 @@ Additional columns are silently ignored.
 When serialising, the two character-offset columns may be skipped.
 
 
+## Example
+
+```
+# doc_id = 354896
+Lidocaine	0	9	S-Chemical
+-	9	10	O
+induced	10	17	O
+cardiac	18	25	B-Disease
+asystole	26	34	E-Disease
+.	34	35	O
+
+Intravenous	36	47	O
+administration	48	62	O
+of	63	65	O
+...
+```
+
+→ [Full example](https://github.com/lfurrer/bconv/blob/master/test/data/conll/BC5CDR-example.conll)
+
+
 ## Sources
 
 The [CoNLL website][1] contains [links to past shared tasks][2], many of which defined a new version of the data format.

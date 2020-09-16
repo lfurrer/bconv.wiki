@@ -9,6 +9,32 @@ The `txt.json` format is a simple wrapper for the `txt` format.
 It allows representing multiple documents in a single file and supports a document ID.
 
 
+## Examples
+
+### `txt` (single-doc)
+
+```
+Lidocaine-induced cardiac asystole.
+
+Intravenous administration of a single 50-mg bolus of lidocaine in a 67-year-old man ...
+```
+
+→ [Full example](https://github.com/lfurrer/bconv/blob/master/test/data/txt/BC5CDR-example.txt)
+
+### `txt.json` (multi-doc)
+
+```json
+[
+  {
+    "id": "354896",
+    "text": "Lidocaine-induced cardiac asystole.\n\nIntravenous administration of ..."
+  }
+]
+```
+
+→ [Full example](https://github.com/lfurrer/bconv/blob/master/test/data/txt_json/BC5CDR-example.json)
+
+
 ## Sources
 
 The Wikipedia articles on [text files][1] and [plain text as a format][2] provide information and further reading about many aspects of the format.

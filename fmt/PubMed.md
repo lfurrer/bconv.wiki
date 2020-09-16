@@ -20,10 +20,13 @@ PubMed also [provides documents in BioC format][3] with a similar (but not ident
 
 The XML schemas for PubMed abstracts and PMC full-text articles are linked to [here][1].
 The efetch API, to which `bconv`'s fetchers point, is documented [here][2].
+In the test suite, examples can be found for [abstracts][4] and [full-text][5].
 
 [1]: https://dtd.nlm.nih.gov/ncbi/pubmed/
 [2]: https://www.ncbi.nlm.nih.gov/books/NBK25499/#chapter4.EFetch
 [3]: https://www.ncbi.nlm.nih.gov/research/bionlp/APIs/BioC-PMC/
+[4]: https://github.com/lfurrer/bconv/blob/master/test/data/pxml/
+[5]: https://github.com/lfurrer/bconv/blob/master/test/data/nxml/
 
 
 ## Notes
