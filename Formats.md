@@ -8,10 +8,10 @@ The available options are described in the individual format documentation:
 - [BioC](BioC) (`bioc_xml`, `bioc_json`)
 - [CoNLL](CoNLL) (`conll`)
 - [PubTator](PubTator) (`pubtator`, `pubtator_fbk`)
-- [Brat](Brat) (`brat`, `bionlp`)
+- [Brat and BioNLP](Brat) (`brat`, `bionlp`)
 - [Plain text](TXT) (`txt`, `txt.json`)
 - [PubMed](PubMed) (`pubmed`, `pmc`, `pxml`, `nxml`)
-- [TSV](TSV) (`tsv`, `text_tsv`)
+- [CSV and TSV](CSV) (`csv`, `tsv`, `text_csv`, `text_tsv`)
 - [PubAnnotation](PubAnnotation) (`pubanno_json`, `pubanno_json.tgz`)
 - [Europe PMC](EuropePMC) (`europepmc`, `europepmc.zip`)
 
