@@ -60,7 +60,7 @@ The official specification of the format is given in the *Data Format* section o
   In addition, Europe PMC requires the registered name of the annotation provider to be specified.
   The source and provider values can (must) be set through the `src` and `provider` options, respectively.
 - **Entity annotations:** Every annotation is identified textually through the exact term as well as its left and right context.
-  The length of the context is unspecified, but `bconv` uses 20 characters on each side.
+  The length of the context is unspecified, but `bconv` uses up to 20 characters on each side, such that the context stays within the same sentence.
   In addition, a (preferred) name and URI need to be given.
 - **Whitespace:** Whitespace inside annotated terms is retained unchanged.
 - **Offsets:** The format makes no use of offsets.
