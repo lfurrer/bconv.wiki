@@ -90,8 +90,9 @@ The specific selection of fields used by `bconv` does not follow any standard.
   Through the `fields` parameter, additional entity information can be written to the output.
 - **Whitespace:** If annotations span more than one word, the "term" field may contain whitespace.
   Since line breaks and tab characters are not allowed in the TSV format, they are replaced with spaces.
+  In the CSV format, they are protected with quoting or escaping as appropriate.
 - **Offsets:** Character offsets are included in every row.
-- **Discontinuous spans:** Currently, `bconv` does not support discontinuous annotations.
+- **Discontinuous spans:** Annotations with multiple spans are split into separate rows, but with a shared entity ID (fourth column).
 
 
 ## Exporters

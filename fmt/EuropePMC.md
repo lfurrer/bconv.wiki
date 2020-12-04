@@ -66,6 +66,7 @@ The official specification of the format is given in the *Data Format* section o
 - **Offsets:** The format makes no use of offsets.
   The position of the annotated terms is defined through the given textual context.
 - **Discontinuous spans:** Europe PMC's JSON format does not support discontinuous spans.
+  Entities with multiple spans are split into separate entities that are treated like separate annotations in Europe PMC's representation.
 
 
 ## Exporters

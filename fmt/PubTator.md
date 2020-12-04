@@ -52,6 +52,7 @@ An authoritative source for the FBK variant of the format has yet to be found.
 - **Offsets:** Character offsets are calculated in Unicode codepoints.
   During serialisation, if section-final whitespace is removed or added, the offsets are adjusted accordingly, such that they correspond to the accompanying text (but not necessarily to their original value in a different input format).
 - **Discontinuous spans:** PubTator supports only contiguous spans.
+  When serialising to PubTator format, entities with multiple spans are split into separate entities that are treated like separate annotations in PubTator format.
 
 
 ## Loaders

@@ -37,7 +37,7 @@ The Brat flavor of the stand-off format is documented [here][1].
   With the `brat` format, co-located annotations are collapsed, such that only one T line is written.
   With the `bionlp` format, multiple T lines are written for co-located annotations.
 - **Offsets:** Offsets are counted in terms of Unicode codepoints, starting at the beginning of the document.
-- **Discontinuous spans:** Not supported by `bconv` yet.
+- **Discontinuous spans:** For annotations with multiple spans, pairs of start/end offset are joined with a semicolon separator, eg. `4 7;12 16`.
 
 
 ## Exporters

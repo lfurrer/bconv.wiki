@@ -51,7 +51,7 @@ The PubAnnotation website has a [description of the basic annotation format][2] 
 - **Entity annotations:** Annotations have an ID (counter), start/end offsets, and `obj` attribute, which is typically a concept identifier.
 - **Whitespace:** Whitespace is preserved.
 - **Offsets:** Entity offsets are calculated as Unicode codepoint units.
-- **Discontinuous spans:** Discontinuous spans can be represented in PubAnnotation JSON, but this is not supported by `bconv` yet.
+- **Discontinuous spans:** Discontinuous spans are represented with PubAnnotation's bagging model.
 
 
 ## Exporters

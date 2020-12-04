@@ -114,8 +114,7 @@ A collection of tools and other resources is available on [sourceforge][3].
   For serialisation to BioC, the offsets are converted back to the byte level.
   This recalculation can be disabled with the `byte_offsets` option for both parsing and serialisation, which is useful eg. for processing files that violate the specs in this respect.
   Note that parsing a BioC file with the wrong `byte_offsets` value is likely to fail or cause inconsistencies.
-- **Discontinuous spans:** Currently, `bconv` does not fully support discontinuous annotations.
-  Annotations with multiple spans will be broken up into multiple single-span annotations during parsing.
+- **Discontinuous spans:** For annotations with multiple spans, multiple `location` elements are used.
 - **Relations:** `bconv` does not yet support relation annotations.
   Relation elements are silently dropped during parsing.
 

@@ -57,9 +57,10 @@ The [CoNLL website][1] contains [links to past shared tasks][2], many of which d
   This is also why character offsets are required when `bconv` loads a CoNLL file.
 - **Entity annotations:** Annotations are encoded with the IO, IOB, or IOBES tagging scheme (specified by the `tagset` option when serialising).
   By default, entities are annotated with their type (eg. "B-disease"), but any other `Entity.info` entry may be specified through the `label` option.
-- **Discontinuous spans:** Currently, `bconv` supports only contiguous spans.
-  Furthermore, the IOB[ES] tagging scheme cannot represent discontinuous or overlapping spans.
-  Currently, overlapping annotations are serliased by concatenating multiple labels with a ";" separator.
+- **Discontinuous spans:** The IOB[ES] tagging scheme cannot represent discontinuous or overlapping spans.
+  Currently, `bconv` implements the following heuristic:
+  Discontinuous annotations are tagged like multiple contiguous entities, ie. each sub-span starts with B or S.
+  Overlapping annotations are serliased by concatenating multiple labels with a ";" separator.
   Future versions of `bconv` might instead implement the DB/DI/HB/HI tag-set extensions as proposed by [Zhang et al (2014)][1], [Metke-Jimenez and Karimi (2016)][2], and [Dai (2018)][3].
   Another idea is to include the simplification strategies from Sampo Pyysalo's [_standoff2conll_ converter][4].
 
