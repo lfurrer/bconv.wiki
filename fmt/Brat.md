@@ -33,9 +33,10 @@ The Brat flavor of the stand-off format is documented [here][1].
 - **Document structure:** The stand-off annotations point to a [plain-text](TXT) document by means of character offsets only.
   Plain text supports almost no document structuring, in particular no document boundaries.
 - **Metadata:** No metadata are supported (a future version of `bconv` might use Brat's note annotations for encoding metadata).
-- **Entity annotations:** Only text-bound and (multi-valued) attribute annotations (no normalisation and no relation annotations yet).
+- **Entity annotations:** Basic information of text-bound annotations is written in a T line (span offsets and (typically) entity type).
   With the `brat` format, co-located annotations are collapsed, such that only one T line is written.
   With the `bionlp` format, multiple T lines are written for co-located annotations.
+  In addition to T lines, `brat` also supports N and A lines, corresponding to annotations for normalisation (concept ID) and arbitrary attributes, respectively.
 - **Offsets:** Offsets are counted in terms of Unicode codepoints, starting at the beginning of the document.
 - **Discontinuous spans:** For annotations with multiple spans, pairs of start/end offset are joined with a semicolon separator, eg. `4 7;12 16`.
 - **Relations/events:** Two different notations are supported:
@@ -61,7 +62,8 @@ The Brat flavor of the stand-off format is documented [here][1].
 | name  | type          | default  | purpose |
 | ----- | ------------- | -------- | ------- |
 | att   | str           | `"type"` | `Entity.info` key of the attribute value (used in the "type" slot of a T line) |
-| extra | Sequence[str] | `()`     | `Entity.info` keys for additional attributes (used in a separate A line) |
+| cui   | str           | `None`   | `Entity.info` key of the concept ID, if any (used in a separate N line)
+| extra | Sequence[str] | `()`     | `Entity.info` keys for additional attributes (used in a separate A line each) |
 
 
 ### `BioNLPFormatter`
