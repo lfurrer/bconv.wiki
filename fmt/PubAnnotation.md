@@ -22,7 +22,7 @@ The platform accepts submissions in a JSON format that contains both text and an
         "begin": 18,
         "end": 34
       },
-      "obj": "D006323"
+      "obj": "Disease"
     }
   ]
 }
@@ -48,7 +48,8 @@ The PubAnnotation website has a [description of the basic annotation format][2] 
 - **Metadata:** The format records the document ID with the key `sourceid`.
   The `sourcedb` option allows specifying the resource that defines the document ID (eg. PubMed).
   In the `pubanno_json.tgz` format, sections are preserved and enumerated, but their type is not stored.
-- **Entity annotations:** Annotations have an ID (counter), start/end offsets, and `obj` attribute, which is typically a concept identifier.
+- **Entity annotations:** Annotations have an ID (counter), start/end offsets, and an `obj` attribute, which is typically the entity type.
+  Additional attributes (eg. the concept ID) are stored in attribute annotations.
 - **Whitespace:** Whitespace is preserved.
 - **Offsets:** Entity offsets are calculated as Unicode codepoint units.
 - **Discontinuous spans:** Discontinuous spans are represented with PubAnnotation's bagging model.
@@ -70,11 +71,11 @@ The PubAnnotation website has a [description of the basic annotation format][2] 
 | stream type          | text           |
 
 #### Options
-| name     | type           | default | purpose |
-| -------- | -------------- | ------- | ------- |
-| obj      | str            | `'cui'` | key in `Entity.info` for the `obj` field |
-| sourcedb | str            | `None`  | source of the article text |
-| **meta   | Dict[str, Any] | `{}`    | additional key-value pairs directly copied into the output JSON |
+| name     | type           | default  | purpose |
+| -------- | -------------- | -------- | ------- |
+| obj      | str            | `'type'` | key in `Entity.info` for the `obj` field |
+| sourcedb | str            | `None`   | source of the article text |
+| **meta   | Dict[str, Any] | `{}`     | additional key-value pairs directly copied into the output JSON |
 
 
 ### `PubAnnoTGZFormatter`
@@ -86,8 +87,8 @@ The PubAnnotation website has a [description of the basic annotation format][2] 
 | supports annotations | yes                |
 | stream type          | binary             |
 
-| name     | type           | default | purpose |
-| -------- | -------------- | ------- | ------- |
-| obj      | str            | `'cui'` | key in `Entity.info` for the `obj` field |
-| sourcedb | str            | `None`  | source of the article text |
-| **meta   | Dict[str, Any] | `{}`    | additional key-value pairs directly copied into the output JSON |
+| name     | type           | default  | purpose |
+| -------- | -------------- | -------- | ------- |
+| obj      | str            | `'type'` | key in `Entity.info` for the `obj` field |
+| sourcedb | str            | `None`   | source of the article text |
+| **meta   | Dict[str, Any] | `{}`     | additional key-value pairs directly copied into the output JSON |
