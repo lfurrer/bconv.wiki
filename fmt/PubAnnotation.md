@@ -52,6 +52,10 @@ The PubAnnotation website has a [description of the basic annotation format][2] 
 - **Whitespace:** Whitespace is preserved.
 - **Offsets:** Entity offsets are calculated as Unicode codepoint units.
 - **Discontinuous spans:** Discontinuous spans are represented with PubAnnotation's bagging model.
+- **Relations/events:** PubAnnotation only supports binary relations.
+  When serialising, `bconv` interprets the first and second relation member as the `subj` and `obj` attribute, respectively, and the `type` entry of the relation metadata as the predicate (`pred`).
+  Other metadata as well as the `role` value of relation members are ignored.
+  In PubAnnotation, complex relations with more than two members can be represented through nesting; however, `bconv` does not attempt an automatic conversion and simply raises an exception if the arity is different from 2.
 
 
 ## Exporters

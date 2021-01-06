@@ -115,8 +115,10 @@ A collection of tools and other resources is available on [sourceforge][3].
   This recalculation can be disabled with the `byte_offsets` option for both parsing and serialisation, which is useful eg. for processing files that violate the specs in this respect.
   Note that parsing a BioC file with the wrong `byte_offsets` value is likely to fail or cause inconsistencies.
 - **Discontinuous spans:** For annotations with multiple spans, multiple `location` elements are used.
-- **Relations:** `bconv` does not yet support relation annotations.
-  Relation elements are silently dropped during parsing.
+- **Relations/events:** BioC supports relations with any arity (even 0 members are possible).
+  Every member (node) references an entity or another relation by ID.
+  Relation metadata (infons) and member roles are optional and can take arbitrary values.
+  However, converting to other formats may entail certain restrictions; eg. Brat requires relation members to have a role, whereas PubAnnotation only supports binary relations and needs a relation type.
 
 
 ## Loaders

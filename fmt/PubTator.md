@@ -53,6 +53,9 @@ An authoritative source for the FBK variant of the format has yet to be found.
   During serialisation, if section-final whitespace is removed or added, the offsets are adjusted accordingly, such that they correspond to the accompanying text (but not necessarily to their original value in a different input format).
 - **Discontinuous spans:** PubTator supports only contiguous spans.
   When serialising to PubTator format, entities with multiple spans are split into separate entities that are treated like separate annotations in PubTator format.
+- **Relations/events:** PubTator shows support for binary relations between concepts at the document level.
+  However, this is not trivially converted to and from the relations/events supported by other formats (BioC, Brat, PubAnnotation), which are defined between text-bound entities and other relations.
+  Therefore, PubTator relations are currently not supported by `bconv`.
 
 
 ## Loaders

@@ -32,7 +32,7 @@ bconv.load(source, fmt=None, mode='native', id_=None, **options)
 >   If it is an open file, its type (text or binary) must match the expectation of the respective format (cf. the _stream type_ [format property](Formats#format-properties)).
 > - _`fmt`_ specifies the format to use.
 >   It must be one of the format names listed [here](Formats#format-specific-options) or in `bconv.LOADERS`.
->   This parameter is semi-optional: if _`source`_ is a path and the file extension is the same as the format name (eg. _path/to/file.bionlp_), _`fmt`_ may be omitted.
+>   This parameter is semi-optional: if _`source`_ is a path and the file extension is the same as the format name (eg. _path/to/file.conll), _`fmt`_ may be omitted.
 > - _`mode`_ determines the return type:
 >   - `"native"`: a `Document` or `Collection` object, depending on the format (cf. the _native type_ [format property](Formats#format-properties));
 >   - `"collection"`: a `Collection` object wrapping all content;

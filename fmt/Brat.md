@@ -32,12 +32,18 @@ The Brat flavor of the stand-off format is documented [here][1].
 
 - **Document structure:** The stand-off annotations point to a [plain-text](TXT) document by means of character offsets only.
   Plain text supports almost no document structuring, in particular no document boundaries.
-- **Metadata:** No metadata are supported (a future version of `bconv` might use brat's note annotations for encoding metadata).
+- **Metadata:** No metadata are supported (a future version of `bconv` might use Brat's note annotations for encoding metadata).
 - **Entity annotations:** Only text-bound and (multi-valued) attribute annotations (no normalisation and no relation annotations yet).
   With the `brat` format, co-located annotations are collapsed, such that only one T line is written.
   With the `bionlp` format, multiple T lines are written for co-located annotations.
 - **Offsets:** Offsets are counted in terms of Unicode codepoints, starting at the beginning of the document.
 - **Discontinuous spans:** For annotations with multiple spans, pairs of start/end offset are joined with a semicolon separator, eg. `4 7;12 16`.
+- **Relations/events:** Two different notations are supported:
+  R lines for binary relations with a relation type and E lines for events with an explicit event trigger.
+  When serialising, `bconv` chooses R lines for relations with exactly two members and a non-empty `type` entry in the metadata, E lines otherwise.
+  All members are formatted as `role:ref-ID` pairs.
+  Relation metadata are ignored except for the `type` in R lines.
+  Note that the Brat specs identify the first argument of events as the event trigger; `bconv` does not distinguish different argument types, however, and simply lists all members in definition order.
 
 
 ## Exporters
