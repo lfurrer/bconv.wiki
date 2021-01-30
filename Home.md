@@ -14,10 +14,8 @@ In particular, there is a pair of top-level functions `load`/`dump` which conver
 ```
 
 Unlike `json` or `pickle`, `bconv` is not a parser/serialiser for a single format, but for a [whole range of different formats](Formats).
-The loaded contents aren't arbitrary Python types, but instances of a specific document model appropriate for representing annotated text. <!-- TODO: link to description of document model -->
+The loaded contents aren't arbitrary Python types, but instances of a [specific document model](Doc-Model) appropriate for representing annotated text.
 From this internal representation, the contents can be exported into any of the supported formats.
-
-<!-- best attempt for a unified interface to all formats, but it's difficult: the formats have different limitations and requirements -->
 
 
 ## Loader Functions `load`, `loads`, `fetch`
