@@ -333,6 +333,13 @@ Relation(id_: Optional[int|str], members: Iterable[Tuple[int|str, str]])
 > The relation members are expected as an iterable of <RefID, Role> pairs.
 
 ```py
+Relation.add_member(refid: int|str, role: str)
+```
+> Add a member to this relation.
+> The reference ID `refid` must refer to an existing entity or another relation.
+> The `role` is a free-form string describing the function of this member within the relation (eg. "cause").
+
+```py
 Relation.__iter__() -> Iterator[RelationMember]
 Relation.__len__() -> int
 Relation.__getitem__(index: int) -> RelationMember
