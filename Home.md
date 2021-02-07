@@ -23,7 +23,7 @@ From this internal representation, the contents can be exported into any of the 
 The functions `bconv.load`, `bconv.loads` and `bconv.fetch` allow loading a document or collection of documents from a specific format into a Python representation.
 
 ```py
-bconv.load(source, fmt=None, mode='native', id_=None, **options)
+bconv.load(source, fmt=None, mode='native', id=None, **options)
 ```
 > Load a document or collection from a file.
 > - _`source`_ may be a path (a `str` or a path-like object) or a readable file-like object.
@@ -35,13 +35,13 @@ bconv.load(source, fmt=None, mode='native', id_=None, **options)
 >   - `"native"`: a `Document` or `Collection` object, depending on the format (cf. the _native type_ [format property](Formats#format-properties));
 >   - `"collection"`: a `Collection` object wrapping all content;
 >   - `"lazy"`: an iterator of `Document` objects, consumed lazily if possible.
-> - _`id_`_ can be an arbitrary identifier (`str`) for the loaded document or collection.
+> - _`id`_ can be an arbitrary identifier (`str`) for the loaded document or collection.
 >   It will be accessible as an attribute `id` on the returned object.
 >   It is not particularly important to set this parameter (and it can even be automatically inferred from the content for some formats), but may be convenient in some cases.
 > - Any [format-specific _`options`_](Formats) can be passed as keyword arguments.
 
 ```py
-bconv.loads(source, fmt, mode='native', id_=None, **options)
+bconv.loads(source, fmt, mode='native', id=None, **options)
 ```
 > Load a document or collection from a `str` or `bytes` object.
 >
@@ -50,7 +50,7 @@ bconv.loads(source, fmt, mode='native', id_=None, **options)
 > The _`fmt`_ parameter is not optional, as there is no obvious way to reliably guess the file format without a file name.
 
 ```py
-bconv.fetch(query, fmt, mode='native', id_=None, **options)
+bconv.fetch(query, fmt, mode='native', id=None, **options)
 ```
 > Load a collection from a remote service.
 >

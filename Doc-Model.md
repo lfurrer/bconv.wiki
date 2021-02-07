@@ -72,7 +72,7 @@ def nucleotide_sequences(text):
     """Regex-based tagger for literal DNA/RNA sequences."""
     for match in sequence.finditer(text):
         yield bconv.Entity(
-            id_=None,
+            id=None,
         	text=match.group(),
         	spans=[match.span()],  # must be a list of start/end pairs
         	info={'type': 'DNA' if match.group('DNA') else 'RNA'})
@@ -128,10 +128,10 @@ TextUnit.__getitem__(index: int) -> SubUnit
 > The sequences support iteration (`for doc in collection`), length check (`len(collection)`) and access by index (`collection[1]`).
 
 ```py
-TextUnit.units(type_: str) -> Iterator[type_]
+TextUnit.units(level: str) -> Iterator[LevelType]
 ```
-> Iterate over units of the specified `type_`, a case-insensitive string naming the desired level, eg. `"sentence"`.
-> The level `type_` can be the same or lower than that of this unit:
+> Iterate over units of the specified `level`, a case-insensitive string naming the desired unit type, eg. `"sentence"`.
+> The `level` can be the same or lower than that of this unit:
 > `collection.units("collection")` yields just `collection`, whereas `document.units("sentence")` iterates over all sentences of all sections in `document`.
 
 ```py
@@ -179,13 +179,13 @@ TextUnit.relations: Iterable[Relation]
 #### `Collection`
 
 ```py
-Collection(id_: int|str, filename: str|Path = None)
+Collection(id: int|str, filename: str|Path = None)
 ```
 > Constructor for an empty collection that may be populated later.
 
 ```py
 Collection.from_iterable(
-    documents: Iterable[Document], id_: int|str, filename: str|Path = None
+    documents: Iterable[Document], id: int|str, filename: str|Path = None
 ) -> Collection
 ```
 > Classmethod for creating a collection from an iterable of `Document` objects.
@@ -197,7 +197,7 @@ Collection.add_document(document: Document)
 > Append a `Document` object to the end of this collection.
 
 ```py
-Collection.get_document(id_: int|str) -> Document
+Collection.get_document(id: int|str) -> Document
 ```
 > Retrieve a document by its ID.
 > If IDs are non-unique, the last-added document will be returned.
@@ -213,7 +213,7 @@ Collection.filename: Optional[str|Path]
 #### `Document`
 
 ```py
-Document(id_: int|str, filename: str|Path = None)
+Document(id: int|str, filename: str|Path = None)
 ```
 > Constructor for an empty document to be populated later.
 
@@ -290,13 +290,13 @@ The textual expression may contain gaps and be arbitrarily long, but it most not
 
 ```py
 Entity(
-    id_: Optional[int|str],
+    id: Optional[int|str],
     text: str,
     spans: List[Tuple[int, int]],
     info: Dict[str, str])
 ```
 > Constructor for an entity annotation.
-> The `id_` is an identifier for each particular annotation instance within the enclosing document (i.e. it is not a concept identifier/reference to a controlled vocabulary).
+> The `id` is an identifier for each particular annotation instance within the enclosing document (i.e. it is not a concept identifier/reference to a controlled vocabulary).
 > Its value is used by some output formats (eg. BioC), but ignored by others (eg. Brat, which requires consecutive IDs prefixed with "T").
 > If relations are present, the entity ID should be unique throughout the document.
 > The `text` value must exactly match the annotated span in the document (for multi-span entities, gap symbols like "..." are permitted).
@@ -304,7 +304,7 @@ Entity(
 > `info` may be any mapping of key–value pairs.
 
 ```py
-Entity.id_: Optional[int|str]
+Entity.id: Optional[int|str]
 Entity.text: str
 Entity.spans: List[Tuple[int, int]]
 Entity.info: Dict[str, str]
@@ -326,7 +326,7 @@ The number of members is not restricted by `bconv`; like in Bioc, relations can 
 However, some formats are more restrictive; eg. PubAnnotation JSON only allows binary relations.
 
 ```py
-Relation(id_: Optional[int|str], members: Iterable[Tuple[int|str, str]])
+Relation(id: Optional[int|str], members: Iterable[Tuple[int|str, str]])
 ```
 > Constructor for a relation.
 > As for entities, the ID is optional in general, but needs to be defined and unique if this relation is referenced in another relation.

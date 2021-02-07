@@ -21,7 +21,7 @@ for path in Path('train').glob('*.xml'):
     for doc in loader.iter_documents(path):
         # process the training documents
 for path in Path('test').glob('*.xml'):
-    coll = loader.collection(path, id_=path.stem)
+    coll = loader.collection(path, id=path.stem)
     # process the test collections
 ```
 
@@ -31,27 +31,27 @@ All concrete loader and fetcher types extend one of the three base classes `DocL
 As a common interface, all loaders have a `load_one` method:
 
 ```py
-DocLoader.load_one(source, id_)
+DocLoader.load_one(source, id)
 ```
 > Load one file into a `Document` object.
 ```py
-CollLoader.load_one(source, id_)
-DocIterator.load_one(source, id_)
+CollLoader.load_one(source, id)
+DocIterator.load_one(source, id)
 ```
 > Load one file into a `Collection` object.
 
 Additionally, the following methods are available:
 ```py
-DocLoader.document(source, id_)
+DocLoader.document(source, id)
 ```
 > Load one file into a `Document` object.
 ```py
-CollLoader.collection(source, id_)
+CollLoader.collection(source, id)
 ```
 > Load one file into a `Collection` object.
 ```py
-CollLoader.iter_documents(source, id_)
-DocIterator.iter_documents(source, id_)
+CollLoader.iter_documents(source, id)
+DocIterator.iter_documents(source, id)
 ```
 > Iterate over `Document` objects.
 > Where possible, loading is performed lazily (see the _lazy loading_ [format property](Formats#format-properties)).
