@@ -23,10 +23,15 @@ From this internal representation, the contents can be exported into any of the 
 The functions `bconv.load`, `bconv.loads` and `bconv.fetch` allow loading a document or collection of documents from a specific format into a Python representation.
 
 ```py
-bconv.load(source, fmt=None, mode='native', id=None, **options)
+bconv.load(
+    source: str|Path|IO,
+    fmt: str = None,
+    mode: str = 'native',
+    id: int|str = None,
+    **options) -> bconv.Collection|bconv.Document
 ```
 > Load a document or collection from a file.
-> - _`source`_ may be a path (a `str` or a path-like object) or a readable file-like object.
+> - _`source`_ may be a path or a readable file-like object.
 >   If it is an open file, its type (text or binary) must match the expectation of the respective format (cf. the _stream type_ [format property](Formats#format-properties)).
 > - _`fmt`_ specifies the format to use.
 >   It must be one of the format names listed [here](Formats#format-specific-options) or in `bconv.LOADERS`.
@@ -35,13 +40,18 @@ bconv.load(source, fmt=None, mode='native', id=None, **options)
 >   - `"native"`: a `Document` or `Collection` object, depending on the format (cf. the _native type_ [format property](Formats#format-properties));
 >   - `"collection"`: a `Collection` object wrapping all content;
 >   - `"lazy"`: an iterator of `Document` objects, consumed lazily if possible.
-> - _`id`_ can be an arbitrary identifier (`str`) for the loaded document or collection.
+> - _`id`_ can be an arbitrary identifier for the loaded document or collection.
 >   It will be accessible as an attribute `id` on the returned object.
 >   It is not particularly important to set this parameter (and it can even be automatically inferred from the content for some formats), but may be convenient in some cases.
 > - Any [format-specific _`options`_](Formats) can be passed as keyword arguments.
 
 ```py
-bconv.loads(source, fmt, mode='native', id=None, **options)
+bconv.loads(
+    source: str|bytes,
+    fmt: str,
+    mode: str = 'native',
+    id: int|str = None,
+    **options) -> bconv.Collection|bconv.Document
 ```
 > Load a document or collection from a `str` or `bytes` object.
 >
@@ -50,7 +60,12 @@ bconv.loads(source, fmt, mode='native', id=None, **options)
 > The _`fmt`_ parameter is not optional, as there is no obvious way to reliably guess the file format without a file name.
 
 ```py
-bconv.fetch(query, fmt, mode='native', id=None, **options)
+bconv.fetch(
+    query: str|Sequence[str],
+    fmt: str,
+    mode: str = 'native',
+    id: int|str = None,
+    **options) -> bconv.Collection
 ```
 > Load a collection from a remote service.
 >
@@ -70,11 +85,15 @@ bconv.fetch(query, fmt, mode='native', id=None, **options)
 The functions `bconv.dump` and `bconv.dumps` serialise a loaded document or collection to disk or memory.
 
 ```py
-bconv.dump(content, dest, fmt=None, **options)
+bconv.dump(
+    content: bconv.Collection|bconv.Document,
+    dest: str|Path|IO,
+    fmt: str = None,
+    **options)
 ```
 > Serialise a document or collection to disk.
 > - _`content`_ is a `Document` or `Collection` object to be serialised (see the note below for limitations to the choice of the type).
-> - _`dest`_ is the destination for writing the data, given as a path (a `str` or a path-like object) or an open file.
+> - _`dest`_ is the destination for writing the data, given as a path or a writable open file.
 >   If it is an open file, its type (text or binary) must match the expectation of the respective format (cf. the _stream type_ [format property](Formats#format-properties)).
 >   If _`dest`_ is a path to an existing directory, a file name is constructed based on `content.id` or (if it is `None`/empty) `content.filename`.
 > - _`fmt`_ specifies the format to use.
@@ -83,7 +102,10 @@ bconv.dump(content, dest, fmt=None, **options)
 > - Any [format-specific _`options`_](Formats) can be passed as keyword arguments.
 
 ```py
-bconv.dumps(content, fmt, **options)
+bconv.dumps(
+    content: bconv.Collection|bconv.Document,
+    fmt: str,
+    **options) -> str|bytes
 ```
 > Return the serialisation of a document or collection as a `str` or `bytes` object.
 >
