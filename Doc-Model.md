@@ -23,7 +23,7 @@ import bconv
 coll = bconv.load('path/to/collection.json', 'bioc_json')
 for entity in coll.iter_entities():
     # Add a prefix to all IDs.
-    entity.info['cui'] = 'MESH:{}'.format(entity.info['cui'])
+    entity.metadata['cui'] = 'MESH:{}'.format(entity.metadata['cui'])
 for doc in coll:
     # Store annotations and text in separate files.
     bconv.dump(doc, '{}.ann'.format(doc.id), fmt='brat', cui='cui')
@@ -47,8 +47,8 @@ sentences = np.zeros((n_sents, 100), dtype=int)  # matrix of token indices
 labels = np.zeros(n_sents, dtype=int)            # vector of sentence labels
 vocabulary = defaultdict(it.count().__next__)
 for i, sentence in enumerate(coll.units('sentence')):
-	# Note: you probably want to use the tokenizer and vocabulary associated
-	# with your word embeddings instead.
+    # Note: you probably want to use the tokenizer and vocabulary associated
+    # with your word embeddings instead.
     sentence.tokenize()
     tokens = [vocabulary[tok.text] for tok in sentence]
     sentences[i, :len(tokens)] = tokens
@@ -73,9 +73,9 @@ def nucleotide_sequences(text):
     for match in sequence.finditer(text):
         yield bconv.Entity(
             id=None,
-        	text=match.group(),
-        	spans=[match.span()],  # must be a list of start/end pairs
-        	info={'type': 'DNA' if match.group('DNA') else 'RNA'})
+            text=match.group(),
+            spans=[match.span()],  # must be a list of start/end pairs
+            type='DNA' if match.group('DNA') else 'RNA')
 
 def make_document(path):
     with open(path, encoding='utf8') as f:
@@ -84,7 +84,7 @@ def make_document(path):
         doc = bconv.Document(path.stem)
         for text, type_ in ((title, 'title'), (body, 'body')):
             doc.add_section(
-            	type_, text, entities=list(nucleotide_sequences(text)))
+                type_, text, entities=list(nucleotide_sequences(text)))
     return doc
 
 paths = Path('path/to/examples/').glob('*.txt')
@@ -179,7 +179,7 @@ TextUnit.relations: Iterable[Relation]
 #### `Collection`
 
 ```py
-Collection(id: int|str, filename: str|Path = None)
+Collection(id: int|str, filename: str|Path = None, **metadata)
 ```
 > Constructor for an empty collection that may be populated later.
 
@@ -213,26 +213,28 @@ Collection.filename: Optional[str|Path]
 #### `Document`
 
 ```py
-Document(id: int|str, filename: str|Path = None)
+Document(id: int|str, filename: str|Path = None, **metadata)
 ```
 > Constructor for an empty document to be populated later.
 
 ```py
 Document.add_section(
-    section_type: str,
+    type: str,
     text: str|Iterable[str],
     offset: int = None,
     entities: Sequence[Entity] = (),
-    entity_offset: int = None)
+    entity_offset: int = None,
+    **metadata)
 ```
-> Add a section to this document.
-> The `section_type` is something like "Title", "Abstract", "Introduction" and is stored in the section's `metadata`.
+> Add a section to this document.  
+> The section `type` is something like "Title", "Abstract", "Introduction" and is stored in the section's `metadata`.  
 > The `text` can be given in a variety of types:
 > If it is a single `str`, sentence splitting is performed by `bconv` (cf. the [tokenization documentation](Tokenization)).
-> However, if the text has already been split into sentences, an iterable of `str` may be provided.
-> The `start` offset of the new section can be set through `offset`; if `offset` is `None`, it is set by `bconv` based on the length of the preceding sections.
-> A sequence of `Entity` objects can be provided as well, which will be added to the corresponding sentences.
-> The `entity_offset` argument works the same as `offset` in `add_entities()`: use it if the entity spans are not relative to the beginning of the added section text.
+> However, if the text has already been split into sentences, an iterable of `str` may be provided.  
+> The `start` offset of the new section can be set through `offset`; if `offset` is `None`, it is set by `bconv` based on the length of the preceding sections.  
+> A sequence of `Entity` objects can be provided as well, which will be added to the corresponding sentences.  
+> The `entity_offset` argument works the same as `offset` in `add_entities()`: use it if the entity spans are not relative to the beginning of the added section text.  
+> Arbitrary key-value pairs can be passed as `metadata`.
 
 ```py
 Document.id: int|str
@@ -286,28 +288,30 @@ Token.end: int
 #### `Entity`
 
 Entity annotations assign metadata (eg. a concept identifier or type) to a textual expression.
-The textual expression may contain gaps and be arbitrarily long, but it most not cross sentence boundaries.
+The textual expression may contain gaps and be arbitrarily long, but it must not cross sentence boundaries.
 
 ```py
 Entity(
     id: Optional[int|str],
     text: str,
     spans: List[Tuple[int, int]],
-    info: Dict[str, str])
+    meta: Optional[Dict[str, str]],
+    **metadata)
 ```
-> Constructor for an entity annotation.
+> Constructor for an entity annotation.  
 > The `id` is an identifier for each particular annotation instance within the enclosing document (i.e. it is not a concept identifier/reference to a controlled vocabulary).
 > Its value is used by some output formats (eg. BioC), but ignored by others (eg. Brat, which requires consecutive IDs prefixed with "T").
-> If relations are present, the entity ID should be unique throughout the document.
-> The `text` value must exactly match the annotated span in the document (for multi-span entities, gap symbols like "..." are permitted).
-> The `spans` must be a sequence of start–end pairs, even for single-span entities.
-> `info` may be any mapping of key–value pairs.
+> If relations are present, the entity ID should be unique throughout the document.  
+> The `text` value must exactly match the annotated span in the document (for multi-span entities, gap symbols like "..." are permitted).  
+> The `spans` must be a sequence of start–end pairs, even for single-span entities.  
+> Any additional information, such as concept identifier or entity type, can be passed as a mapping of key–value pairs to the `meta` parameter or directly as keyword arguments.
+> `bconv` is agnostic wrt. the extent and spelling of metadata fields; however, many output formats may require some configuration to get the desired result (eg. the `meta` parameter for PubTator).
 
 ```py
 Entity.id: Optional[int|str]
 Entity.text: str
 Entity.spans: List[Tuple[int, int]]
-Entity.info: Dict[str, str]
+Entity.metadata: Dict[str, str]
 ```
 > Read/write attributes corresponding to the constructor arguments.
 > Note: once added to a document, do not alter an entity's `spans` value anymore.
@@ -326,7 +330,7 @@ The number of members is not restricted by `bconv`; like in Bioc, relations can 
 However, some formats are more restrictive; eg. PubAnnotation JSON only allows binary relations.
 
 ```py
-Relation(id: Optional[int|str], members: Iterable[Tuple[int|str, str]])
+Relation(id: Optional[int|str], members: Iterable[Tuple[int|str, str]], **metadata)
 ```
 > Constructor for a relation.
 > As for entities, the ID is optional in general, but needs to be defined and unique if this relation is referenced in another relation.
