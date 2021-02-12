@@ -8,7 +8,7 @@ Europe PMC distinguishes two annotation types, each with a variant of the format
 `bconv` supports only entity annotations.
 
 Europe PMC restricts the length of the JSON-lines files to 10k lines (ie. 10k documents).
-For larger collections, multiple jsonl files can be combined in Zip archive, which can be directly achieved with the `europepmc.zip` format.
+For larger collections, multiple jsonl files can be combined in a Zip archive, which can be directly achieved with the `europepmc.zip` format.
 
 
 ## Example
