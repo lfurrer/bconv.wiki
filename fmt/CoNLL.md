@@ -4,7 +4,7 @@ CoNLL is a yearly conference with associated shared task, in the course of which
 The shared tasks frequently involved syntactic parsing, and as such the formats are designed for token-level annotations.
 
 The common ground of all CoNLL formats is a tab-separated table with verticalised text in the first column, i.e. each token of a text is at the beginning of a separate line, followed by additional information.
-Sentence are separated by blank lines.
+Sentences are separated by blank lines.
 In its most basic form, the format has only two columns, the token and a label (e.g. a PoS tag or an IOB label), which is a typical format accepted and produced by many sequence labeling tools.
 
 The CoNLL format understood by `bconv` has 4 columns: `token`, `start_offset`, `end_offset`, `label`.
@@ -46,8 +46,7 @@ The [CoNLL website][1] contains [links to past shared tasks][2], many of which d
   Sentences are separated by a blank line, and the beginning of a document is marked with a line starting with `# doc_id =`.
   The format does not have a way to mark section boundaries.
   When loading, `bconv` interprets the first sentence of a document as its title and puts all remaining sentences into a single "body" section.
-  Text in CoNLL format is also word-tokenised, but `bconv` currently ignores this.
-  Round-trip conversion from CoNLL to CoNLL is therefore likely to change some tokenisation details, as `bconv` re-tokenises every sentence for serialisation.
+  Text in CoNLL format is also word-tokenised, which is preserved by `bconv`.
 - **Metadata:** The CoNLL format understood by `bconv` supports document identifiers, which are given in a line starting with `# doc_id =`.
   When serialising, this line can be suppressed by setting the `include_docid` option to `False`.
 - **Offsets:** When loading, `bconv` requires character offsets for each token, ie. each non-blank line must have at least four columns (token, start, end, tag).
