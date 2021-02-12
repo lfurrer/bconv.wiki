@@ -53,6 +53,6 @@ bconv.dump(coll, 'example-1.conll', fmt='conll')  # implictly tokenizes all sent
 TOKENIZER.word_tokenizer = WhitespaceTokenizer()
 bconv.dump(coll, 'example-2.conll', fmt='conll')  # identical to example-1
 for sentence in coll.units('sentence'):
-	sentence.tokenize()
+    sentence.tokenize()
 bconv.dump(coll, 'example-3.conll', fmt='conll')  # now uses WhitespaceTokenizer
 ```
