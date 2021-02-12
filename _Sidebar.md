@@ -1,2 +1,5 @@
 [`bconv` Documentation](Home)
-- [Formats](Formats)
+* [Formats](Formats)
+* [Loaders and Exporters](Loaders-and-Exporters)
+* [Document Model](Doc-Model)
+* [Tokenization](Tokenization)
