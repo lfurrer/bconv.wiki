@@ -40,12 +40,12 @@ An authoritative source for the FBK variant of the format has yet to be found.
 - **Metadata:** PubTator supports a document ID and a single-letter symbol indicating section type ("t" and "a" for "title" and "abstract", respectively).
 - **Entity annotations:** The official PubTator format uses the following six fields for representing entity annotations (the last one is optional):
   `docid`, `start_offset`, `end_offset`, `mention`, `type`, `cui`.
-  The values for `type` and `cui` correspond to entries in the `Entity.info` attribute.
-  The default keys for lookup in `Entity.info` are `"type"` and `"cui"`, but this can be changed with the `info` option.  
+  The values for `type` and `cui` correspond to entries in the `Entity.metadata` attribute.
+  The default keys for lookup in `Entity.metadata` are `"type"` and `"cui"`, but this can be changed with the `meta` option.  
   In the **FBK variant**, the entity fields are:
   `docid`, `id`, `type`, `start_offset`, `end_offset`, `mention`.
   Besides re-ordering the fields, the FBK variant does not include a concept identifier, but instead includes a mention ID (typically prefixed with "T").
-  The value of the `type` field corresponds to an entry in `Entity.info` with the default key `"type"`, or whatever is specified through the `info` option.
+  The value of the `type` field corresponds to an entry in `Entity.metadata` with the default key `"type"`, or whatever is specified through the `meta` option.
 - **Whitespace:** When serialising, line-break characters in the text are replaced with an equal amount of space characters.
   Whitespace at the end of a section is removed, if present, and a single line-break character is added.
   During parsing, all whitespace at the end of a section (including the line break required by the format) is regarded as part of the document text.
@@ -74,7 +74,7 @@ An authoritative source for the FBK variant of the format has yet to be found.
 #### Options
 | name  | type            | default | purpose |
 | ----- | --------------- | ------- | ------- |
-| info  | Tuple[str, str] | `('type', 'cui')` | keys in `Entity.info` for the `type` and `cui` fields |
+| meta  | Tuple[str, str] | `('type', 'cui')` | keys in `Entity.metadata` for the `type` and `cui` fields |
 
 
 ### `PubTatorFBKLoader`
@@ -91,7 +91,7 @@ An authoritative source for the FBK variant of the format has yet to be found.
 #### Options
 | name  | type | default  | purpose |
 | ----- | ---- | -------- | ------- |
-| info  | str  | `'type'` | key in `Entity.info` for the `type` field |
+| meta  | str  | `'type'` | key in `Entity.metadata` for the `type` field |
 
 
 
@@ -109,7 +109,7 @@ An authoritative source for the FBK variant of the format has yet to be found.
 #### Options
 | name  | type            | default | purpose |
 | ----- | --------------- | ------- | ------- |
-| info  | Tuple[str, str] | `('type', 'cui')` | keys in `Entity.info` for the `type` and `cui` fields |
+| meta  | Tuple[str, str] | `('type', 'cui')` | keys in `Entity.metadata` for the `type` and `cui` fields |
 
 
 ### `PubTatorFBKFormatter`
@@ -124,4 +124,4 @@ An authoritative source for the FBK variant of the format has yet to be found.
 #### Options
 | name  | type | default  | purpose |
 | ----- | ---- | -------- | ------- |
-| info  | str  | `'type'` | key in `Entity.info` for the `type` field |
+| meta  | str  | `'type'` | key in `Entity.metadata` for the `type` field |

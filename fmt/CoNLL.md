@@ -56,7 +56,7 @@ The [CoNLL website][1] contains [links to past shared tasks][2], many of which d
   The _amount_ of whitespace between text units can be inferred from the character offsets if they are given.
   This is also why character offsets are required when `bconv` loads a CoNLL file.
 - **Entity annotations:** Annotations are encoded with the IO, IOB, or IOBES tagging scheme (specified by the `tagset` option when serialising).
-  By default, entities are annotated with their type (eg. "B-disease"), but any other `Entity.info` entry may be specified through the `label` option.
+  By default, entities are annotated with their type (eg. "B-disease"), but any other `Entity.metadata` entry may be specified through the `label` option.
 - **Discontinuous spans:** The IOB[ES] tagging scheme cannot represent discontinuous or overlapping spans.
   Currently, `bconv` implements the following heuristic:
   Discontinuous annotations are tagged like multiple contiguous entities, ie. each sub-span starts with B or S.
@@ -86,7 +86,7 @@ The [CoNLL website][1] contains [links to past shared tasks][2], many of which d
 #### Options
 | name  | type | default  | purpose |
 | ----- | ---- | -------- | ------- |
-| label | str  | `'type'` | key in `Entity.info` for storing the label |
+| label | str  | `'type'` | key in `Entity.metadata` for storing the label |
 
 
 ## Exporters
@@ -103,7 +103,7 @@ The [CoNLL website][1] contains [links to past shared tasks][2], many of which d
 #### Options
 | name            | type | default   | purpose |
 | --------------- | ---- | --------- | ------- |
-| label           | str  | `'type'`  | key in `Entity.info` to use as the label |
+| label           | str  | `'type'`  | key in `Entity.metadata` to use as the label |
 | tagset          | str  | `'IOBES'` | one of `'IO'`, `'IOB'`, `'IOBES'` |
 | include_docid   | bool | `True`    | add a document-ID comment at document start |
 | include_offsets | bool | `True`    | add two columns with character offsets |

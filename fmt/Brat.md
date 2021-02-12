@@ -5,7 +5,7 @@ It uses a stand-off representation for the annotations [1], which is a mixture o
 
 `bconv` supports two variants: `brat` (tailored to the restrictions of the annotation tool) and the simpler `bionlp` version.
 Both variants support an `att` parameter which refers to the annotation attribute of the "type" slot in a T line.
-It defines a key in `Entity.info` and defaults to `"type"`.
+It defines a key in `Entity.metadata` and defaults to `"type"`.
 
 
 ## Example
@@ -61,9 +61,9 @@ The Brat flavor of the stand-off format is documented [here][1].
 #### Options
 | name  | type          | default  | purpose |
 | ----- | ------------- | -------- | ------- |
-| att   | str           | `"type"` | `Entity.info` key of the attribute value (used in the "type" slot of a T line) |
-| cui   | str           | `None`   | `Entity.info` key of the concept ID, if any (used in a separate N line)
-| extra | Sequence[str] | `()`     | `Entity.info` keys for additional attributes (used in a separate A line each) |
+| att   | str           | `"type"` | `Entity.metadata` key of the attribute value (used in the "type" slot of a T line) |
+| cui   | str           | `None`   | `Entity.metadata` key of the concept ID, if any (used in a separate N line)
+| extra | Sequence[str] | `()`     | `Entity.metadata` keys for additional attributes (used in a separate A line each) |
 
 
 ### `BioNLPFormatter`
@@ -78,4 +78,4 @@ The Brat flavor of the stand-off format is documented [here][1].
 #### Options
 | name  | type | default  | purpose |
 | ----- | ---- | -------- | ------- |
-| att   | str  | `"type"` | `Entity.info` key of the attribute value (used in the "type" slot of a T line) |
+| att   | str  | `"type"` | `Entity.metadata` key of the attribute value (used in the "type" slot of a T line) |

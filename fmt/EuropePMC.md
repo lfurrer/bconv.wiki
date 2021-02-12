@@ -85,7 +85,7 @@ The official specification of the format is given in the *Data Format* section o
 | -------- | -------------------- | ------- | ------- |
 | provider | str                  |    –    | registered provider name |
 | src      | str                  | `'MED'` | source of the article text |
-| info     | Tuple[str, str, str] | `('type', 'pref', 'uri')` | keys in `Entity.info` |
+| meta     | Tuple[str, str, str] | `('type', 'pref', 'uri')` | keys in `Entity.metadata` |
 
 
 ### `EuPMCZipFormatter`
@@ -102,4 +102,4 @@ The official specification of the format is given in the *Data Format* section o
 | -------- | -------------------- | ------- | ------- |
 | provider | str                  |    –    | registered provider name |
 | src      | str                  | `'MED'` | source of the article text |
-| info     | Tuple[str, str, str] | `('type', 'pref', 'uri')` | keys in `Entity.info` |
+| meta     | Tuple[str, str, str] | `('type', 'pref', 'uri')` | keys in `Entity.metadata` |

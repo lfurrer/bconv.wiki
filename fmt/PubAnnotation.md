@@ -73,7 +73,7 @@ The PubAnnotation website has a [description of the basic annotation format][2] 
 #### Options
 | name     | type           | default  | purpose |
 | -------- | -------------- | -------- | ------- |
-| obj      | str            | `'type'` | key in `Entity.info` for the `obj` field |
+| obj      | str            | `'type'` | key in `Entity.metadata` for the `obj` field |
 | sourcedb | str            | `None`   | source of the article text |
 | **meta   | Dict[str, Any] | `{}`     | additional key-value pairs directly copied into the output JSON |
 
@@ -89,6 +89,6 @@ The PubAnnotation website has a [description of the basic annotation format][2] 
 
 | name     | type           | default  | purpose |
 | -------- | -------------- | -------- | ------- |
-| obj      | str            | `'type'` | key in `Entity.info` for the `obj` field |
+| obj      | str            | `'type'` | key in `Entity.metadata` for the `obj` field |
 | sourcedb | str            | `None`   | source of the article text |
 | **meta   | Dict[str, Any] | `{}`     | additional key-value pairs directly copied into the output JSON |

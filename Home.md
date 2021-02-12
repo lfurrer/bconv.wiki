@@ -8,7 +8,7 @@ In particular, there is a pair of top-level functions `load`/`dump` which conver
 >>> with open('path/to/example.json', encoding='utf8') as f:
 ...     coll = bconv.load(f, fmt='bioc_json')
 >>> coll
-<Collection with 37 subelements at 0x7f1966e4b3c8>
+<Collection with 37 documents at 0x7f1966e4b3c8>
 >>> with open('path/to/example.conll', 'w', encoding='utf8') as f:
 ...     bconv.dump(coll, f, fmt='conll', tagset='IOBES', include_offsets=True)
 ```

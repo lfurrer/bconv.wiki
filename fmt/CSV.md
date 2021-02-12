@@ -109,7 +109,7 @@ The specific selection of fields used by `bconv` does not follow any standard.
 #### Options
 | name           | type           | default | purpose |
 | -------------- | -------------- | ------- | ------- |
-| fields         | Sequence[str]  | `()`    | keys in `Entity.info` for the additional fields |
+| fields         | Sequence[str]  | `()`    | keys in `Entity.metadata` for the additional fields |
 | include_header | bool           | `False` | add a header line |
 | **fmtparams    | Dict[str, str] | `{}`    | keyword args directly passed to `csv.writer()` |
 
@@ -125,7 +125,7 @@ The specific selection of fields used by `bconv` does not follow any standard.
 #### Options
 | name           | type           | default | purpose |
 | -------------- | -------------- | ------- | ------- |
-| fields         | Sequence[str]  | `()`    | keys in `Entity.info` for the additional fields |
+| fields         | Sequence[str]  | `()`    | keys in `Entity.metadata` for the additional fields |
 | include_header | bool           | `False` | add a header line |
 | **fmtparams    | Dict[str, str] | `{}`    | keyword args directly passed to `csv.writer()` |
 
@@ -141,7 +141,7 @@ The specific selection of fields used by `bconv` does not follow any standard.
 #### Options
 | name           | type           | default | purpose |
 | -------------- | -------------- | ------- | ------- |
-| fields         | Sequence[str]  | `()`    | keys in `Entity.info` for the additional fields |
+| fields         | Sequence[str]  | `()`    | keys in `Entity.metadata` for the additional fields |
 | include_header | bool           | `False` | add a header line |
 | **fmtparams    | Dict[str, str] | `{}`    | keyword args directly passed to `csv.writer()` |
 
@@ -157,6 +157,6 @@ The specific selection of fields used by `bconv` does not follow any standard.
 #### Options
 | name           | type           | default | purpose |
 | -------------- | -------------- | ------- | ------- |
-| fields         | Sequence[str]  | `()`    | keys in `Entity.info` for the additional fields |
+| fields         | Sequence[str]  | `()`    | keys in `Entity.metadata` for the additional fields |
 | include_header | bool           | `False` | add a header line |
 | **fmtparams    | Dict[str, str] | `{}`    | keyword args directly passed to `csv.writer()` |
