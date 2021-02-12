@@ -1,7 +1,7 @@
 # Brat and BioNLP
 
 Brat is browser-based tool for creating and viewing annotations over plain-text documents.
-It uses a stand-off representation for the annotations [1], which is a mixture of tab- and space-separated values, and which extends a format introduced at a BioNLP shared task [2].
+It uses a [stand-off representation for the annotations][1], which is a mixture of tab- and space-separated values, and which extends a [format introduced at a BioNLP shared task][2].
 
 `bconv` supports two variants: `brat` (tailored to the restrictions of the annotation tool) and the simpler `bionlp` version.
 Both variants support an `att` parameter which refers to the annotation attribute of the "type" slot in a T line.
