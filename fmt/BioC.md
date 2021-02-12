@@ -5,7 +5,7 @@ It exists in two versions, XML and JSON, which are structurally equivalent.
 
 BioC is particularly well-suited for representing annotations over structured documents like scientific articles.
 The choice of XML/JSON allows having the benefits of stand-off annotations (nesting/overlaps) in a single file along with the annotated text.
-Most elements in BioC can be mapped 1:1 to `bconv`'s document model.
+Most elements in BioC can be mapped 1:1 to `bconv`'s [document model](../Doc-Model).
 
 
 ## Examples
@@ -105,7 +105,7 @@ A collection of tools and other resources is available on [sourceforge][3].
   Annotations are anchored at the same level as the text.
   When parsing a BioC collection with passage-level text, `bconv` performs sentence splitting and distributes any annotations to the corresponding sentences.
   During serialisation, the `sentence_level` option controls whether text and annotations are embedded at the passage or sentence level in the output.
-- **Metadata:** BioC defines three metadat fields at the top level (collection): *source*, *date*, and *key*.
+- **Metadata:** BioC defines three metadata fields at the top level (collection): *source*, *date*, and *key*.
   Additionally, arbitrary key-value pairs can be stored in `infons` elements at all levels of document structuring as well as annotations.
   All metadata are captured in `bconv`'s representation and can be serialised back to BioC.
   The `metadata` option allows adding or overriding collection-level metadata.
