@@ -192,7 +192,7 @@ Collection.from_iterable(
 > More documents may be appended later.
 
 ```py
-Collection.add_document(document: Document)
+Collection.add_document(document: Document) -> Document
 ```
 > Append a `Document` object to the end of this collection.
 
@@ -224,7 +224,7 @@ Document.add_section(
     offset: int = None,
     entities: Sequence[Entity] = (),
     entity_offset: int = None,
-    **metadata)
+    **metadata) -> Section
 ```
 > Add a section to this document.  
 > The section `type` is something like "Title", "Abstract", "Introduction" and is stored in the section's `metadata`.  
@@ -337,7 +337,7 @@ Relation(id: Optional[int|str], members: Iterable[Tuple[int|str, str]], **metada
 > The relation members are expected as an iterable of <RefID, Role> pairs.
 
 ```py
-Relation.add_member(refid: int|str, role: str)
+Relation.add_member(refid: int|str, role: str) -> RelationMember
 ```
 > Add a member to this relation.
 > The reference ID `refid` must refer to an existing entity or another relation.
