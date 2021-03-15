@@ -47,10 +47,11 @@ The Wikipedia articles on [text files][1] and [plain text as a format][2] provid
 
 - **Document structure:** Plain-text files are interpreted as a single document.
   Blank lines are interpreted as section boundaries, unless the `single_section` option is set, in which case the entire text is read as a single section.
-  With the `sentence_split` option, line breaks are interpreted as sentence boundaries (in this case, `bconv` attempts no further sentence splitting).
+  With the `sentence_split` option, line breaks are interpreted/inserted as sentence boundaries (in this case, `bconv` attempts no further sentence splitting when loading).
   Multiple documents per file can only be represented in the `txt.json` format.
 - **Metadata:** The filename (if available) is used as a fallback for inferring the document ID, if none was provided to the `load()` call.
 - **Whitespace:** Line breaks may be indicative of document structure, depending on the options `single_section` and `sentence_split`, as described above.
+  When serialising text alongside stand-off annotations (eg. `bionlp`), do not use the `sentence_split` option, as it does not guarantee to preserve character offsets.
 
 
 ## Loaders
@@ -102,7 +103,7 @@ The Wikipedia articles on [text files][1] and [plain text as a format][2] provid
 | stream type          | text  |
 
 #### Options
-None.
+| sentence_split | bool | `False` | Separate sentences with line breaks |
 
 ### `TXTJSONFormatter`
 
@@ -114,4 +115,4 @@ None.
 | stream type          | text       |
 
 #### Options
-None.
+| sentence_split | bool | `False` | Separate sentences with line breaks |
