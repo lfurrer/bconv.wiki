@@ -43,7 +43,7 @@ The PubAnnotation website has a [description of the basic annotation format][2] 
 
 - **Document structure:** The `pubanno_json` format is designed primarily for abstracts.
   Full-text documents can be represented, but any document-internal structure is lost.
-  `bconv` also allows exporting collections with `pubanno_json`, but the resulting JSON (an array of document objects) is not accepted by PubAnnotations.
+  `bconv` also allows exporting collections with `pubanno_json`, but the resulting JSON (an array of document objects) is not accepted by PubAnnotation, and cannot even be loaded directly by `bconv`.
   The `pubanno_json.tgz` format, however, supports multi-document collections and also preserves section boundaries.
 - **Metadata:** The format records the document ID with the key `sourceid`.
   The `sourcedb` option allows specifying the resource that defines the document ID (eg. PubMed).
@@ -57,6 +57,42 @@ The PubAnnotation website has a [description of the basic annotation format][2] 
   When serialising, `bconv` interprets the first and second relation member as the `subj` and `obj` attribute, respectively, and the `type` entry of the relation metadata as the predicate (`pred`).
   Other metadata as well as the `role` value of relation members are ignored.
   In PubAnnotation, complex relations with more than two members can be represented through nesting; however, `bconv` does not attempt an automatic conversion and simply raises an exception if the arity is different from 2.
+
+
+## Loaders
+
+### `PubAnnoJSONLoader`
+
+#### Properties
+| fmt                  | `pubanno_json` |
+| :------------------- | :------------- |
+| native type          | Document       |
+| lazy loading         | no             |
+| supports text        | yes            |
+| supports annotations | yes            |
+| stream type          | text           |
+
+#### Options
+| name     | type | default  | purpose |
+| -------- | ---- | -------- | ------- |
+| obj      | str  | `'type'` | key in `Entity.metadata` for the `obj` field |
+
+
+### `PubAnnoTGZLoader`
+
+#### Properties
+| fmt                  | `pubanno_json.tgz` |
+| :------------------- | :----------------- |
+| native type          | Collection         |
+| lazy loading         | no                 |
+| supports text        | yes                |
+| supports annotations | yes                |
+| stream type          | binary             |
+
+| name     | type | default  | purpose |
+| -------- | ---- | -------- | ------- |
+| obj      | str  | `'type'` | key in `Entity.metadata` for the `obj` field |
+
 
 
 ## Exporters
