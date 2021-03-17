@@ -60,13 +60,13 @@ The [CoNLL website][1] contains [links to past shared tasks][2], many of which d
   Currently, `bconv` implements the following heuristic:
   Discontinuous annotations are tagged like multiple contiguous entities, ie. each sub-span starts with B or S.
   Overlapping annotations are serliased by concatenating multiple labels with a ";" separator.
-  Future versions of `bconv` might instead implement the DB/DI/HB/HI tag-set extensions as proposed by [Zhang et al (2014)][1], [Metke-Jimenez and Karimi (2016)][2], and [Dai (2018)][3].
-  Another idea is to include the simplification strategies from Sampo Pyysalo's [_standoff2conll_ converter][4].
+  Future versions of `bconv` might instead implement the DB/DI/HB/HI tag-set extensions as proposed by [Zhang et al (2014)][3], [Metke-Jimenez and Karimi (2016)][4], and [Dai (2018)][5].
+  Another idea is to include the simplification strategies from Sampo Pyysalo's [_standoff2conll_ converter][6].
 
-[1]: https://doi.org/10.3115/v1/S14-2142
-[2]: http://ceur-ws.org/Vol-1709/BMDID_2016_paper_5.pdf
-[3]: https://doi.org/10.18653/v1/P18-3006
-[4]: https://github.com/spyysalo/standoff2conll
+[3]: https://doi.org/10.3115/v1/S14-2142
+[4]: http://ceur-ws.org/Vol-1709/BMDID_2016_paper_5.pdf
+[5]: https://doi.org/10.18653/v1/P18-3006
+[6]: https://github.com/spyysalo/standoff2conll
 
 
 ## Loaders
