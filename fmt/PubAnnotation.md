@@ -3,9 +3,9 @@
 [PubAnnotation][1] is a repository for publically hosting annotations over biomedical documents.
 The platform accepts submissions in a JSON format that contains both text and annotations.
 
-`bconv` provides two formatters:
-`pubanno_json` produces an individual JSON file for a single document.
-`pubanno_json.tgz` creates a compressed archive containing multiple JSON files for a document or collection.
+`bconv` provides two loaders and two formatters:
+`pubanno_json` reads/produces an individual JSON file for a single document.
+`pubanno_json.tgz` reads/creates a compressed archive containing multiple JSON files for a document or collection.
 
 
 ## Example
