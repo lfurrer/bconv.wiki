@@ -107,11 +107,13 @@ The PubAnnotation website has a [description of the basic annotation format][2] 
 | stream type          | text           |
 
 #### Options
-| name     | type           | default  | purpose |
-| -------- | -------------- | -------- | ------- |
-| obj      | str            | `'type'` | key in `Entity.metadata` for the `obj` field |
-| sourcedb | str            | `None`   | source of the article text |
-| **meta   | Dict[str, Any] | `{}`     | additional key-value pairs directly copied into the output JSON |
+| name           | type           | default  | purpose |
+| -------------- | -------------- | -------- | ------- |
+| obj            | str            | `'type'` | key in `Entity.metadata` for the `obj` field |
+| sourcedb       | str            | `None`   | source of the article text |
+| avoid_gaps     | str            | `None`   | [suppress discontinuous spans][4] |
+| avoid_overlaps | str            | `None`   | [suppress annotation collisions][5] |
+| **meta         | Dict[str, Any] | `{}`     | additional key-value pairs directly copied into the output JSON |
 
 
 ### `PubAnnoTGZFormatter`
@@ -123,8 +125,13 @@ The PubAnnotation website has a [description of the basic annotation format][2] 
 | supports annotations | yes                |
 | stream type          | binary             |
 
-| name     | type           | default  | purpose |
-| -------- | -------------- | -------- | ------- |
-| obj      | str            | `'type'` | key in `Entity.metadata` for the `obj` field |
-| sourcedb | str            | `None`   | source of the article text |
-| **meta   | Dict[str, Any] | `{}`     | additional key-value pairs directly copied into the output JSON |
+| name           | type           | default  | purpose |
+| -------------- | -------------- | -------- | ------- |
+| obj            | str            | `'type'` | key in `Entity.metadata` for the `obj` field |
+| sourcedb       | str            | `None`   | source of the article text |
+| avoid_gaps     | str            | `None`   | [suppress discontinuous spans][4] |
+| avoid_overlaps | str            | `None`   | [suppress annotation collisions][5] |
+| **meta         | Dict[str, Any] | `{}`     | additional key-value pairs directly copied into the output JSON |
+
+[4]: Entity-Flattening#convert-discontinuous-annotations-with-avoid_gaps
+[5]: Entity-Flattening#suppress-annotation-overlap-with-avoid_overlaps

@@ -57,16 +57,12 @@ The [CoNLL website][1] contains [links to past shared tasks][2], many of which d
 - **Entity annotations:** Annotations are encoded with the IO, IOB, or IOBES tagging scheme (specified by the `tagset` option when serialising).
   By default, entities are annotated with their type (eg. "B-disease"), but any other `Entity.metadata` entry may be specified through the `label` option.
 - **Discontinuous spans:** The IOB[ES] tagging scheme cannot represent discontinuous or overlapping spans.
-  Currently, `bconv` implements the following heuristic:
-  Discontinuous annotations are tagged like multiple contiguous entities, ie. each sub-span starts with B or S.
-  Overlapping annotations are serliased by concatenating multiple labels with a ";" separator.
-  Future versions of `bconv` might instead implement the DB/DI/HB/HI tag-set extensions as proposed by [Zhang et al (2014)][3], [Metke-Jimenez and Karimi (2016)][4], and [Dai (2018)][5].
-  Another idea is to include the simplification strategies from Sampo Pyysalo's [_standoff2conll_ converter][6].
+  When converting from another format to CoNLL, discontinuous and overlapping annotations are subject to [entity flattening](Entity-Flattening).
+  Future versions of `bconv` might implement the DB/DI/HB/HI tag-set extensions as proposed by [Zhang et al (2014)][3], [Metke-Jimenez and Karimi (2016)][4], and [Dai (2018)][5].
 
 [3]: https://doi.org/10.3115/v1/S14-2142
 [4]: http://ceur-ws.org/Vol-1709/BMDID_2016_paper_5.pdf
 [5]: https://doi.org/10.18653/v1/P18-3006
-[6]: https://github.com/spyysalo/standoff2conll
 
 
 ## Loaders
@@ -100,9 +96,14 @@ The [CoNLL website][1] contains [links to past shared tasks][2], many of which d
 | stream type          | text    |
 
 #### Options
-| name            | type | default   | purpose |
-| --------------- | ---- | --------- | ------- |
-| label           | str  | `'type'`  | key in `Entity.metadata` to use as the label |
-| tagset          | str  | `'IOBES'` | one of `'IO'`, `'IOB'`, `'IOBES'` |
-| include_docid   | bool | `True`    | add a document-ID comment at document start |
-| include_offsets | bool | `True`    | add two columns with character offsets |
+| name            | type | default         | purpose |
+| --------------- | ---- | --------------- | ------- |
+| label           | str  | `'type'`        | key in `Entity.metadata` to use as the label |
+| tagset          | str  | `'IOBES'`       | one of `'IO'`, `'IOB'`, `'IOBES'` |
+| include_docid   | bool | `True`          | add a document-ID comment at document start |
+| include_offsets | bool | `True`          | add two columns with character offsets |
+| avoid_gaps      | str  | `'split'`       | [suppress discontinuous spans][6] |
+| avoid_overlaps  | str  | `'keep-longer'` | [suppress annotation collisions][7] |
+
+[6]: Entity-Flattening#convert-discontinuous-annotations-with-avoid_gaps
+[7]: Entity-Flattening#suppress-annotation-overlap-with-avoid_overlaps

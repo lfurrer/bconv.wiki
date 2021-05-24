@@ -92,7 +92,8 @@ The specific selection of fields used by `bconv` does not follow any standard.
   Since line breaks and tab characters are not allowed in the TSV format, they are replaced with spaces.
   In the CSV format, they are protected with quoting or escaping as appropriate.
 - **Offsets:** Character offsets are included in every row.
-- **Discontinuous spans:** Annotations with multiple spans are split into separate rows, but with a shared entity ID (fourth column).
+- **Discontinuous spans:** Annotations with multiple spans are subject to [entity flattening](Entity-Flattening).
+  By default, sub-spans are split into separate rows, but with a shared entity ID (fourth column).
 
 
 ## Exporters
@@ -107,11 +108,14 @@ The specific selection of fields used by `bconv` does not follow any standard.
 | stream type          | text  |
 
 #### Options
-| name           | type           | default | purpose |
-| -------------- | -------------- | ------- | ------- |
-| fields         | Sequence[str]  | `()`    | keys in `Entity.metadata` for the additional fields |
-| include_header | bool           | `False` | add a header line |
-| **fmtparams    | Dict[str, str] | `{}`    | keyword args directly passed to `csv.writer()` |
+| name           | type           | default   | purpose |
+| -------------- | -------------- | --------- | ------- |
+| fields         | Sequence[str]  | `()`      | keys in `Entity.metadata` for the additional fields |
+| include_header | bool           | `False`   | add a header line |
+| avoid_gaps     | str            | `'split'` | [suppress discontinuous spans][6] |
+| avoid_overlaps | str            | `None`    | [suppress annotation collisions][7] |
+| **fmtparams    | Dict[str, str] | `{}`      | keyword args directly passed to `csv.writer()` |
+
 
 ### `TSVFormatter`
 
@@ -123,11 +127,14 @@ The specific selection of fields used by `bconv` does not follow any standard.
 | stream type          | text  |
 
 #### Options
-| name           | type           | default | purpose |
-| -------------- | -------------- | ------- | ------- |
-| fields         | Sequence[str]  | `()`    | keys in `Entity.metadata` for the additional fields |
-| include_header | bool           | `False` | add a header line |
-| **fmtparams    | Dict[str, str] | `{}`    | keyword args directly passed to `csv.writer()` |
+| name           | type           | default   | purpose |
+| -------------- | -------------- | --------- | ------- |
+| fields         | Sequence[str]  | `()`      | keys in `Entity.metadata` for the additional fields |
+| include_header | bool           | `False`   | add a header line |
+| avoid_gaps     | str            | `'split'` | [suppress discontinuous spans][6] |
+| avoid_overlaps | str            | `None`    | [suppress annotation collisions][7] |
+| **fmtparams    | Dict[str, str] | `{}`      | keyword args directly passed to `csv.writer()` |
+
 
 ### `TextCSVFormatter`
 
@@ -139,11 +146,14 @@ The specific selection of fields used by `bconv` does not follow any standard.
 | stream type          | text       |
 
 #### Options
-| name           | type           | default | purpose |
-| -------------- | -------------- | ------- | ------- |
-| fields         | Sequence[str]  | `()`    | keys in `Entity.metadata` for the additional fields |
-| include_header | bool           | `False` | add a header line |
-| **fmtparams    | Dict[str, str] | `{}`    | keyword args directly passed to `csv.writer()` |
+| name           | type           | default   | purpose |
+| -------------- | -------------- | --------- | ------- |
+| fields         | Sequence[str]  | `()`      | keys in `Entity.metadata` for the additional fields |
+| include_header | bool           | `False`   | add a header line |
+| avoid_gaps     | str            | `'split'` | [suppress discontinuous spans][6] |
+| avoid_overlaps | str            | `None`    | [suppress annotation collisions][7] |
+| **fmtparams    | Dict[str, str] | `{}`      | keyword args directly passed to `csv.writer()` |
+
 
 ### `TextTSVFormatter`
 
@@ -155,8 +165,13 @@ The specific selection of fields used by `bconv` does not follow any standard.
 | stream type          | text       |
 
 #### Options
-| name           | type           | default | purpose |
-| -------------- | -------------- | ------- | ------- |
-| fields         | Sequence[str]  | `()`    | keys in `Entity.metadata` for the additional fields |
-| include_header | bool           | `False` | add a header line |
-| **fmtparams    | Dict[str, str] | `{}`    | keyword args directly passed to `csv.writer()` |
+| name           | type           | default   | purpose |
+| -------------- | -------------- | --------- | ------- |
+| fields         | Sequence[str]  | `()`      | keys in `Entity.metadata` for the additional fields |
+| include_header | bool           | `False`   | add a header line |
+| avoid_gaps     | str            | `'split'` | [suppress discontinuous spans][6] |
+| avoid_overlaps | str            | `None`    | [suppress annotation collisions][7] |
+| **fmtparams    | Dict[str, str] | `{}`      | keyword args directly passed to `csv.writer()` |
+
+[6]: Entity-Flattening#convert-discontinuous-annotations-with-avoid_gaps
+[7]: Entity-Flattening#suppress-annotation-overlap-with-avoid_overlaps

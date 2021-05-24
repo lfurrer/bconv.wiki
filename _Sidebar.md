@@ -11,4 +11,5 @@
   - [Europe PMC](EuropePMC)
 * [Loaders and Exporters](Loaders-and-Exporters)
 * [Document Model](Doc-Model)
+* [Entity Flattening](Entity-Flattening)
 * [Tokenization](Tokenization)

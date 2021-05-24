@@ -175,6 +175,8 @@ A collection of tools and other resources is available on [sourceforge][3].
 | byte_offsets   | bool | `True`  | recalculate offsets from codepoints to bytes |
 | sentence_level | bool | `False` | anchor text at the sentence level |
 | metadata       | dict | `None`  | add or override collection-level metadata |
+| avoid_gaps     | str  | `None`  | [suppress discontinuous spans][4] |
+| avoid_overlaps | str  | `None`  | [suppress annotation collisions][5] |
 
 
 ### `BioCJSONFormatter`
@@ -192,3 +194,8 @@ A collection of tools and other resources is available on [sourceforge][3].
 | byte_offsets   | bool | `True`  | recalculate offsets from codepoints to bytes |
 | sentence_level | bool | `False` | anchor text at the sentence level |
 | metadata       | dict | `None`  | add or override collection-level metadata |
+| avoid_gaps     | str  | `None`  | [suppress discontinuous spans][4] |
+| avoid_overlaps | str  | `None`  | [suppress annotation collisions][5] |
+
+[4]: Entity-Flattening#convert-discontinuous-annotations-with-avoid_gaps
+[5]: Entity-Flattening#suppress-annotation-overlap-with-avoid_overlaps

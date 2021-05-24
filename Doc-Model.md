@@ -144,11 +144,14 @@ TextUnit.add_entities(entities: Iterable[Entity], offset: int = None)
 > **Note: this method is not defined for the `Collection` unit.**
 
 ```py
-TextUnit.iter_entities(split_discontinuous=False) -> Iterator[Entity]
+TextUnit.iter_entities(
+    split_discontinuous=False, avoid_gaps=None, avoid_overlaps=None
+) -> Iterator[Entity]
 ```
 > Iterate over all `Entity` objects at this unit and all its subunits.
-> If `split_discontinuous` is `True`, entity annotations with multiple spans are (non-permanently) divided into multiple contiguous `Entity` objects.
-> The entities are yielded in occurrence order; sorting is applied after splitting.
+> Discontinuous and overlapping annotations may be flattened on the fly (non-permanently) with the `avoid_gaps` and `avoid_overlaps` parameters (see [Entity-Flattening](Entity-Flattening)).
+> The legacy flag `split_discontinuous` is kept for backwards compatibility; setting it to `True` is equivalent to specifying `avoid_gaps="split"`.
+> The entities are yielded in occurrence order; sorting is applied after flattening.
 
 ```py
 TextUnit.iter_relations() -> Iterator[Relation]

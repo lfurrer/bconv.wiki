@@ -59,11 +59,13 @@ The Brat flavor of the stand-off format is documented [here][1].
 | stream type          | text   |
 
 #### Options
-| name  | type          | default  | purpose |
-| ----- | ------------- | -------- | ------- |
-| att   | str           | `"type"` | `Entity.metadata` key of the attribute value (used in the "type" slot of a T line) |
-| cui   | str           | `None`   | `Entity.metadata` key of the concept ID, if any (used in a separate N line)
-| extra | Sequence[str] | `()`     | `Entity.metadata` keys for additional attributes (used in a separate A line each) |
+| name           | type          | default  | purpose |
+| -------------- | ------------- | -------- | ------- |
+| att            | str           | `"type"` | `Entity.metadata` key of the attribute value (used in the "type" slot of a T line) |
+| cui            | str           | `None`   | `Entity.metadata` key of the concept ID, if any (used in a separate N line)
+| extra          | Sequence[str] | `()`     | `Entity.metadata` keys for additional attributes (used in a separate A line each) |
+| avoid_gaps     | str           | `None`   | [suppress discontinuous spans][3] |
+| avoid_overlaps | str           | `None`   | [suppress annotation collisions][4] |
 
 
 ### `BioNLPFormatter`
@@ -76,6 +78,11 @@ The Brat flavor of the stand-off format is documented [here][1].
 | stream type          | text     |
 
 #### Options
-| name  | type | default  | purpose |
-| ----- | ---- | -------- | ------- |
-| att   | str  | `"type"` | `Entity.metadata` key of the attribute value (used in the "type" slot of a T line) |
+| name           | type | default  | purpose |
+| -------------- | ---- | -------- | ------- |
+| att            | str  | `"type"` | `Entity.metadata` key of the attribute value (used in the "type" slot of a T line) |
+| avoid_gaps     | str  | `None`   | [suppress discontinuous spans][3] |
+| avoid_overlaps | str  | `None`   | [suppress annotation collisions][4] |
+
+[3]: Entity-Flattening#convert-discontinuous-annotations-with-avoid_gaps
+[4]: Entity-Flattening#suppress-annotation-overlap-with-avoid_overlaps

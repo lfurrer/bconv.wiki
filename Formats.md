@@ -16,6 +16,7 @@ The available options are described in the individual format documentation:
 - [Europe PMC](EuropePMC) (`europepmc`, `europepmc.zip`)
 
 For every format, there is a table of parameters, listing their name, type, default value and purpose.
+Some options are shared by multiple loaders/exporters, most notably the [entity-flattening parameters](Entity-Flattening), which are common to all exporters with entity annotations.
 If necessary, more details about each parameter is given in a *Notes* section.
 
 

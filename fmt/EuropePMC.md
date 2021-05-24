@@ -81,11 +81,13 @@ The official specification of the format is given in the *Data Format* section o
 | stream type          | text        |
 
 #### Options
-| name     | type                 | default | purpose |
-| -------- | -------------------- | ------- | ------- |
-| provider | str                  |    –    | registered provider name |
-| src      | str                  | `'MED'` | source of the article text |
-| meta     | Tuple[str, str, str] | `('type', 'pref', 'uri')` | keys in `Entity.metadata` |
+| name           | type                 | default   | purpose |
+| -------------- | -------------------- | --------- | ------- |
+| provider       | str                  |    –      | registered provider name |
+| src            | str                  | `'MED'`   | source of the article text |
+| meta           | Tuple[str, str, str] | `('type', 'pref', 'uri')` | keys in `Entity.metadata` |
+| avoid_gaps     | str                  | `'split'` | [suppress discontinuous spans][4] |
+| avoid_overlaps | str                  | `None`    | [suppress annotation collisions][5] |
 
 
 ### `EuPMCZipFormatter`
@@ -98,8 +100,13 @@ The official specification of the format is given in the *Data Format* section o
 | stream type          | binary          |
 
 #### Options
-| name     | type                 | default | purpose |
-| -------- | -------------------- | ------- | ------- |
-| provider | str                  |    –    | registered provider name |
-| src      | str                  | `'MED'` | source of the article text |
-| meta     | Tuple[str, str, str] | `('type', 'pref', 'uri')` | keys in `Entity.metadata` |
+| name           | type                 | default | purpose |
+| -------------- | -------------------- | ------- | ------- |
+| provider       | str                  |    –    | registered provider name |
+| src            | str                  | `'MED'` | source of the article text |
+| meta           | Tuple[str, str, str] | `('type', 'pref', 'uri')` | keys in `Entity.metadata` |
+| avoid_gaps     | str                  | `'split'` | [suppress discontinuous spans][4] |
+| avoid_overlaps | str                  | `None`    | [suppress annotation collisions][5] |
+
+[4]: Entity-Flattening#convert-discontinuous-annotations-with-avoid_gaps
+[5]: Entity-Flattening#suppress-annotation-overlap-with-avoid_overlaps

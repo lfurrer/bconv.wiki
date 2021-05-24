@@ -52,7 +52,8 @@ An authoritative source for the FBK variant of the format has yet to be found.
 - **Offsets:** Character offsets are calculated in Unicode codepoints.
   During serialisation, if section-final whitespace is removed or added, the offsets are adjusted accordingly, such that they correspond to the accompanying text (but not necessarily to their original value in a different input format).
 - **Discontinuous spans:** PubTator supports only contiguous spans.
-  When serialising to PubTator format, entities with multiple spans are split into separate entities that are treated like separate annotations in PubTator format.
+  When serialising to PubTator format, entities with multiple spans are subject to [entity flattening](Entity-Flattening).
+  By default, sub-spans are split into separate entities that are treated like individual annotations in PubTator format.
 - **Relations/events:** PubTator shows support for binary relations between concepts at the document level.
   However, this is not trivially converted to and from the relations/events supported by other formats (BioC, Brat, PubAnnotation), which are defined between text-bound entities and other relations.
   Therefore, PubTator relations are currently not supported by `bconv`.
@@ -107,9 +108,11 @@ An authoritative source for the FBK variant of the format has yet to be found.
 | stream type          | text       |
 
 #### Options
-| name  | type            | default | purpose |
-| ----- | --------------- | ------- | ------- |
-| meta  | Tuple[str, str] | `('type', 'cui')` | keys in `Entity.metadata` for the `type` and `cui` fields |
+| name           | type            | default   | purpose |
+| -------------- | --------------- | --------- | ------- |
+| meta           | Tuple[str, str] | `('type', 'cui')` | keys in `Entity.metadata` for the `type` and `cui` fields |
+| avoid_gaps     | str             | `'split'` | [suppress discontinuous spans][3] |
+| avoid_overlaps | str             | `None`    | [suppress annotation collisions][4] |
 
 
 ### `PubTatorFBKFormatter`
@@ -122,6 +125,11 @@ An authoritative source for the FBK variant of the format has yet to be found.
 | stream type          | text       |
 
 #### Options
-| name  | type | default  | purpose |
-| ----- | ---- | -------- | ------- |
-| meta  | str  | `'type'` | key in `Entity.metadata` for the `type` field |
+| name           | type | default   | purpose |
+| -------------- | ---- | --------- | ------- |
+| meta           | str  | `'type'`  | key in `Entity.metadata` for the `type` field |
+| avoid_gaps     | str  | `'split'` | [suppress discontinuous spans][3] |
+| avoid_overlaps | str  | `None`    | [suppress annotation collisions][4] |
+
+[3]: Entity-Flattening#convert-discontinuous-annotations-with-avoid_gaps
+[4]: Entity-Flattening#suppress-annotation-overlap-with-avoid_overlaps
